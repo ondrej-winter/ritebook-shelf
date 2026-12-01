@@ -3,7 +3,7 @@
   "index": {
     "name": "ondrej-winter-ritebook-shelf"
   },
-  "generated_at": "2026-11-15T12:53:56.426993Z",
+  "generated_at": "2026-12-01T21:35:14.891445Z",
   "skills_root": "skills",
   "skills": [
     {
@@ -203,6 +203,12 @@
       "path": "apple-development/ios-app-development",
       "skill_file": "apple-development/ios-app-development/SKILL.md",
       "description": "Design, develop, review, test, and maintain native iOS applications using current Apple APIs and Human Interface Guidelines. Use for iPhone SwiftUI or UIKit interfaces, app lifecycle, concurrency, persistence, networking, privacy, system integrations, and iOS release readiness. Not for a watchOS-only change or a browser-only interface."
+    },
+    {
+      "name": "macos-app-development",
+      "path": "apple-development/macos-app-development",
+      "skill_file": "apple-development/macos-app-development/SKILL.md",
+      "description": "Design, develop, review, test, and maintain native macOS applications with Apple APIs and Human Interface Guidelines. Use for SwiftUI or AppKit Mac apps, windows and commands, document editing, menu bar utilities, sandboxed file access, login items, and Mac App Store or Developer ID release readiness. For Mac Catalyst, use this guidance for Mac-specific behavior and verify APIs against the Catalyst target."
     },
     {
       "name": "watchos-app-development",
