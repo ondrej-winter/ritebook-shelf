@@ -2,8 +2,8 @@
 name: documentation-and-adrs
 description: Decide whether durable documentation is needed, choose the right documentation artifact, and route ADR or project documentation work to the appropriate specialized skill.
 metadata:
-  version: "1.4.0"
-  last-verified: "2026-12-07T20:17:18Z"
+  version: "1.4.1"
+  last-verified: "2026-12-07T20:32:33Z"
 ---
 
 # Documentation and ADRs
@@ -72,8 +72,10 @@ and explain why.
 
 Use the narrowest skill that owns the concrete mechanics:
 
-- For durable architectural, product, data, security, or workflow decisions, use
-  `write-adr`.
+- For an architectural decision or an explicitly requested ADR, use `write-adr`.
+  Record product requirements in the project's specification. Record an operator
+  procedure in its runbook. Add an ADR when the choice also needs a durable
+  account of architectural alternatives and consequences.
 - For reader-facing project documentation updates, use `update-project-docs`.
 - For repository agent policy and client adapters, use `author-agents-config`.
   Pass the current canonical owner, affected directory or client, and the

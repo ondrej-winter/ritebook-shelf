@@ -2,8 +2,8 @@
 name: macos-app-development
 description: Design, develop, review, test, and maintain native macOS applications with Apple APIs and Human Interface Guidelines. Use for SwiftUI or AppKit Mac apps, windows and commands, document editing, menu bar utilities, sandboxed file access, login items, and Mac App Store or Developer ID release readiness. For Mac Catalyst, use this guidance for Mac-specific behavior and verify APIs against the Catalyst target.
 metadata:
-  version: "1.0.0"
-  last-verified: "2026-12-01T21:33:54Z"
+  version: "1.0.1"
+  last-verified: "2026-12-07T20:33:16Z"
 ---
 
 # macOS App Development

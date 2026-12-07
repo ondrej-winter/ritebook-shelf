@@ -26,6 +26,12 @@ select the actual app or shared module in a modern project.
 | Notifications/intents | Authorization changes, foreground/background receipt, forwarding or direct delivery, short/long looks, actions and correct destination                            |
 | Sessions/sensors      | Start, interruption, expiration, end, save/discard, relaunch recovery, and release of resources                                                                   |
 
+Verify queued dictionary and file delivery on a paired physical watch and
+phone. Simulator lacks these two transfer methods. For a received file, verify
+it remains readable after the delegate returns.
+[Queued dictionary transfers](https://developer.apple.com/documentation/watchconnectivity/wcsession/transferuserinfo%28_%3A%29),
+[file transfers](https://developer.apple.com/documentation/watchconnectivity/wcsession/transferfile%28_%3Ametadata%3A%29).
+
 Use previews and simulators for fast layout and flow checks; use a physical watch
 for haptic feel, sensors, real network routes, wrist ergonomics, energy, and
 system scheduling. Apple's

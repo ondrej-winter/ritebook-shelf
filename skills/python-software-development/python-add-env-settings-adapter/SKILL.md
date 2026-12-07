@@ -2,8 +2,8 @@
 name: python-add-env-settings-adapter
 description: Add an environment-backed runtime settings adapter to a Python hexagonal vertical-slice app or library, using a configuration slice, application-owned settings DTOs, pydantic-settings adapter validation, and focused tests.
 metadata:
-  version: "1.3.0"
-  last-verified: "2026-12-07T20:19:45Z"
+  version: "1.3.1"
+  last-verified: "2026-12-07T20:33:38Z"
 ---
 
 # Add an Environment Settings Adapter
@@ -159,7 +159,8 @@ Keep secrets out of both adapter-model and DTO representations. Suppressing
 log the whole settings object as a dictionary. Catch the application exception
 type rather than parsing its human-readable message.
 
-Suppress the original validation exception when translating it to the safe
+Translate dotenv read and UTF-8 decoding failures at the same boundary as
+validation failures. Suppress the source exception when raising the safe
 application error (`raise ConfigurationError(...) from None`). A chained
 `ValidationError` can include configuration input in ordinary tracebacks.
 `hide_input_in_errors` protects displayed validation messages, not `.errors()`,
@@ -219,6 +220,7 @@ Cover at least:
 - environment precedence over `.env` for like and crossed alias/field spellings
   in both directions, including blank override rejection,
 - secret exclusion from adapter and DTO representations.
+- an existing dotenv file that cannot be read or decoded,
 - sanitized configuration error tracebacks, including unrelated secret-bearing
   `.env` values when a required field is missing.
 

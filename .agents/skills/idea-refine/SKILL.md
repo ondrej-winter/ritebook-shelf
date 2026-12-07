@@ -2,8 +2,8 @@
 name: idea-refine
 description: Refine raw ideas into actionable concepts through divergent exploration, convergent evaluation, assumption testing, and a final one-page brief. Use when an idea is vague, over-scoped, solution-led, or needs pressure-testing before planning or implementation.
 metadata:
-  version: "2.0.3"
-  last-verified: "2026-12-07T20:17:06Z"
+  version: "2.1.0"
+  last-verified: "2026-12-07T20:34:42Z"
 ---
 
 # Idea Refine
@@ -125,7 +125,9 @@ confidence as validation.
 
 ### 5. Produce the one-page brief
 
-Once the user confirms the recommended direction, produce a concise markdown brief:
+Record the selected direction and its basis in the brief. If the user asks for
+a draft before choosing, label the recommendation provisional and include the
+open decision. Produce a concise Markdown brief:
 
 ```md
 # <Idea Name>
@@ -162,8 +164,9 @@ Once the user confirms the recommended direction, produce a concise markdown bri
 The `Not Doing and Why` section is mandatory. It turns focus into explicit
 trade-offs and prevents a good idea from becoming a bloated plan.
 
-Offer to save the brief to `docs/ideas/<idea-name>.md` or another user-chosen
-location. Save only after the user confirms.
+For a requested file, save the brief at the supplied or established location.
+For a conversational request, return it inline. If the user wants a file and
+the destination is unclear, suggest `docs/ideas/<idea-name>.md`.
 
 ## Optional helper
 
@@ -203,7 +206,7 @@ the manual directory-creation fallback.
 - producing a build plan before assumptions are surfaced
 - omitting the `Not Doing and Why` section
 - ignoring existing codebase constraints when refining a project-specific idea
-- saving a brief before the user confirms the final direction and location
+- treating a saved draft as approval of its proposed direction
 
 ## Verification
 

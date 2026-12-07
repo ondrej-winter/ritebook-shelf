@@ -2,8 +2,8 @@
 name: using-python-software-development-skills
 description: Discover and invoke Python software development skills. Use when starting Python work or deciding which Python-specific implementation, validation, testing, or documentation skill applies.
 metadata:
-  version: "3.0.1"
-  last-verified: "2026-11-13T17:53:04+00:00"
+  version: "3.0.2"
+  last-verified: "2026-12-07T20:33:39Z"
 ---
 
 # Using Python Software Development Skills
@@ -15,9 +15,10 @@ engineering workflows.
 
 ## Steps
 
-1. Load this skill at session start when working on a Python project.
-2. Use `using-agnostic-software-development-skills` alongside this skill for
-   shared workflow routing.
+1. Identify the Python-specific task and the requested result.
+2. Consult `using-agnostic-software-development-skills` when the request also
+   needs shared workflow routing and that collection is installed. A Python-only
+   installation can select its local specialist directly.
 3. Check the Python routing guide below before choosing implementation,
    validation, or documentation skills.
 4. Prefer the most specific matching skill. Use shared skills for general
@@ -40,9 +41,9 @@ Python task arrives
 - Starting a new Python application: bootstrap-python-app
 - Adding an end-to-end hexagonal feature: add-hexagonal-feature
 - Adding an application boundary: python-add-port
-- Adding infrastructure, HTTP, CLI, event, or persistence integration: python-add-adapter
 - Building or refactoring an extensible multi-feature product CLI: python-build-extensible-cli
 - Adding environment-backed configuration: python-add-env-settings-adapter
+- Adding an individual HTTP, CLI, event, persistence or other adapter: python-add-adapter
 - Splitting a growing Python module or package: split-python-module
 - Writing or refactoring Python tests: write-pytest-tests
 - Adding Python docstrings or useful comments: write-python-docstrings

@@ -2,8 +2,8 @@
 name: write-adr
 description: Create an Architecture Decision Record with the next sequential number, a clear title, and documented consequences when asked to record an architectural decision.
 metadata:
-  version: "1.3.0"
-  last-verified: "2026-12-07T20:17:06Z"
+  version: "1.3.1"
+  last-verified: "2026-12-07T20:34:04Z"
 ---
 
 # Write an Architecture Decision Record (ADR)
@@ -135,8 +135,13 @@ link conventions where present.
 
 ### 6. Update or create the ADR index
 
-If the ADR directory already contains an index file such as `README.md` or
-`index.md`, update it.
+Locate the canonical index, including any index maintained outside the ADR
+directory. Update a hand-authored index in place. For a generated index, use
+its documented inputs and generator within the task's authorization.
+
+Resolve every link from the index's directory. For example, an index at
+`docs/README.md` links to `decisions/0004-example.md` for a decision stored
+under `docs/decisions/`. The table examples below assume a colocated index.
 
 - If it already contains an ADR table, append an entry such as:
 
@@ -148,8 +153,9 @@ If the ADR directory already contains an index file such as `README.md` or
   rather than creating a competing table. Preserve hand-authored context.
 - For a replacement, reconcile the successor and predecessor entries with the
   statuses in their records and update any supersession links the index uses.
-- If no ADR index file exists, create one such as `README.md` with a header
-  like:
+- When creating the first index, list every existing decision in the chosen
+  sequence, including the new one. Read its title, date and status from the
+  record. Preserve unknown values. For example:
 
 ```markdown
 # Architecture Decision Records

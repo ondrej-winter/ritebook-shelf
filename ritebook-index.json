@@ -3,14 +3,14 @@
   "index": {
     "name": "ondrej-winter-ritebook-shelf"
   },
-  "generated_at": "2026-12-07T20:21:36.289526Z",
+  "generated_at": "2026-12-07T20:36:50.355166Z",
   "skills_root": "skills",
   "skills": [
     {
       "name": "add-observability",
       "path": "agnostic-software-development/add-observability",
       "skill_file": "agnostic-software-development/add-observability/SKILL.md",
-      "description": "Add logs, metrics, traces, profiling, or operational notes when a workflow needs better runtime visibility or measurable evidence without unsupported performance claims."
+      "description": "Use existing telemetry or add logs, metrics, traces, profiles, dashboards, alerts, and runbooks to answer an operational question about a workflow. Verify what the operator can observe."
     },
     {
       "name": "api-and-interface-design",

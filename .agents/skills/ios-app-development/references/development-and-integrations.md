@@ -72,6 +72,13 @@ Select background execution by the actual job:
 | Deferred intensive maintenance | `BGProcessingTask` |
 | Continue a user-started long-running job | `BGContinuedProcessingTask` where supported |
 
+Use a file as the source for a background upload. After system termination,
+recreate the session with its original identifier and reconcile outstanding
+tasks. A force quit cancels background transfers and requires an explicit app
+relaunch before new transfers can begin. Exercise those recovery paths separately.
+[Background transfers](https://developer.apple.com/documentation/foundation/downloading-files-in-the-background),
+[background session identifiers](https://developer.apple.com/documentation/foundation/urlsessionconfiguration/background%28withidentifier%3A%29).
+
 Use [Choosing background strategies](https://developer.apple.com/documentation/backgroundtasks/choosing-background-strategies-for-your-app)
 and [Performing long-running tasks](https://developer.apple.com/documentation/backgroundtasks/performing-long-running-tasks-on-ios-and-ipados).
 Configure the required capabilities and task identifiers, register handlers as

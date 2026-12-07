@@ -2,8 +2,8 @@
 name: split-python-module
 description: Split a growing Python module or package while preserving behavior, boundaries, imports, public APIs, and reviewability when code has mixed responsibilities or needs clearer ownership.
 metadata:
-  version: "1.2.0"
-  last-verified: "2026-11-13T18:35:02+00:00"
+  version: "1.2.1"
+  last-verified: "2026-12-07T20:33:38Z"
 ---
 
 # Split a Python Module
@@ -121,7 +121,9 @@ at the public boundary.
 
 Run the narrowest checks that prove the split is safe:
 
-- import smoke tests for preserved public paths
+- import smoke tests for preserved public paths, starting a fresh interpreter
+  for each supported entry point when import order or registration matters.
+  A previous import in the test process can mask a cycle or missing initializer
 - impacted tests
 - lint or type checks for touched modules
 - a search for stale references to moved module-qualified names

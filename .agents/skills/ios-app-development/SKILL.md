@@ -2,8 +2,8 @@
 name: ios-app-development
 description: Design, develop, review, test, and maintain native iOS applications using current Apple APIs and Human Interface Guidelines. Use for iPhone SwiftUI or UIKit interfaces, app lifecycle, concurrency, persistence, networking, privacy, system integrations, and iOS release readiness. Not for a watchOS-only change or a browser-only interface.
 metadata:
-  version: "1.0.1"
-  last-verified: "2026-12-07T20:18:16Z"
+  version: "1.1.0"
+  last-verified: "2026-12-07T20:33:16Z"
 ---
 
 # iOS App Development

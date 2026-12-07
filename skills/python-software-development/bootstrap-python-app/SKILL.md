@@ -2,8 +2,8 @@
 name: bootstrap-python-app
 description: Initialize a new Python project with a hexagonal vertical-slice architecture layout, core tooling, quality checks, and GitHub Actions CI/CD when starting a Python application from scratch.
 metadata:
-  version: "3.0.0"
-  last-verified: "2026-12-07T20:19:45Z"
+  version: "3.0.1"
+  last-verified: "2026-12-07T20:33:16Z"
 ---
 
 # Bootstrap a Python Hexagonal Vertical-Slice Application
@@ -37,6 +37,9 @@ console command, and distribution name. Require a non-keyword ASCII identifier
 matching `[A-Za-z](?:[A-Za-z0-9_]*[A-Za-z0-9])?` in full. For example,
 `orders_api` works and uv normalizes the distribution to `orders-api`.
 Names such as `_orders`, `orders_`, and `résumé` fail the shared-name contract.
+Check the import name against `sys.stdlib_module_names` on the target Python.
+A name such as `sys` passes the identifier check but prevents the installed
+launcher from importing its package. [Python's standard library names](https://docs.python.org/3/library/sys.html#sys.stdlib_module_names).
 If the user needs distinct distribution and import names, settle both first,
 pass the distribution name to `uv init --name`, and use the import name for
 Python paths and the actual distribution name for metadata lookups.
@@ -303,7 +306,8 @@ environment using the lock as dependency constraints.
 The workflow mirrors the local quality gate and release behavior:
 
 - runs on every push, pull request, and manual dispatch
-- installs dependencies with `uv sync --frozen --all-groups`
+- installs dependencies with `uv sync --locked --all-groups`, which fails when
+  project metadata and the committed lock disagree. [uv lock checks](https://docs.astral.sh/uv/concepts/projects/sync/#checking-the-lockfile)
 - checks Ruff formatting, Ruff linting, `ty`, import-linter, and pytest
 - builds distribution packages with `uv build`
 - installs the actual built wheel into a temporary environment and checks

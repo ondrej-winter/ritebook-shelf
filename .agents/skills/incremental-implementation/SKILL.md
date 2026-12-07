@@ -2,8 +2,8 @@
 name: incremental-implementation
 description: Guide agents to deliver changes incrementally. Use when implementing a feature or change that touches more than one file, when a task feels too large to land in one step, or before writing a large amount of code at once.
 metadata:
-  version: "2.4.0"
-  last-verified: "2026-12-07T20:17:06Z"
+  version: "2.5.0"
+  last-verified: "2026-12-07T20:32:15Z"
 ---
 
 # Incremental Implementation
@@ -20,12 +20,11 @@ Use contract-first or risk-first increments only when a complete vertical path i
 not yet the right unit, and label them explicitly. Each increment should leave
 the system in a working state.
 
-Completing an increment requires access to make its changes and gather its named
-verification evidence. If that execution is unavailable, return a bounded slice
-proposal only when it is independently useful, label it design-only and
-runtime-unverified, and leave the increment incomplete. If the request requires
-implemented work, report the affected increment as blocked. Do not treat a
-proposed slice, skipped command, or unobserved boundary as a completed increment.
+Track changes made and evidence gathered separately. If a final integration
+environment is unavailable, implement the authorized local slice, run its local
+checks and record the outstanding observation. Keep dependent work open when
+it needs that result. If the change itself cannot be made, identify its missing
+prerequisite and continue independent increments.
 
 ## When to use
 
@@ -279,8 +278,8 @@ After each increment, verify:
 - [ ] Linting or static analysis passes when applicable (`<lint_command>`)
 - [ ] The declared outcome or evidence was observed through the relevant boundary
 - [ ] The change is checkpointed with a descriptive message or handoff note
-- [ ] Any unavailable required execution leaves the increment incomplete; a useful
-      proposal is labeled design-only and runtime-unverified, otherwise blocked
+- [ ] Any missing verification names the environment, action and expected result
+      needed to complete the increment
 
 Run each verification command after a change that could affect its result.
 Reuse a passing deterministic check while its inputs and environment remain
@@ -336,4 +335,5 @@ After completing all increments for a task:
 - [ ] The build is clean when the project has an applicable build step
 - [ ] The feature works end-to-end as specified
 - [ ] The final handoff clearly explains validation evidence and any uncommitted or uncheckpointed changes
-- [ ] No design-only or runtime-unverified increment is reported as implemented or complete
+- [ ] The handoff distinguishes proposals, applied changes awaiting verification,
+      and increments with observed acceptance evidence

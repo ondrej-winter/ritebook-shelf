@@ -2,8 +2,8 @@
 name: run-local-quality-gate
 description: Discover and run the project's local formatting, linting, static analysis, test, and build checks before handoff.
 metadata:
-  version: "1.5.0"
-  last-verified: "2026-11-13T18:29:33+00:00"
+  version: "1.5.1"
+  last-verified: "2026-12-07T20:32:33Z"
 ---
 
 # Run Local Quality Gate
@@ -75,7 +75,10 @@ touched area.
 For a review-only or no-edit request, use the project's check-only forms and
 leave failures unchanged. Inspect aggregate commands for writes or external
 effects before execution; an aggregate name does not override the requested
-scope. If no non-mutating form exists, report that check unavailable within scope.
+scope. If a formatter has only a write mode, run it against a disposable copy
+with the same configuration and compare the result. Report formatting drift
+as a failed check. If the copied environment cannot reproduce the gate, name
+the unavailable check.
 
 Do not use ad hoc flags to bypass the project's configured rules in the final
 validation run.

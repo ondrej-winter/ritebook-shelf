@@ -52,6 +52,15 @@ def test_missing_required_secret_raises_configuration_error(monkeypatch: pytest.
         EnvSettingsAdapter().load()
 
 
+def test_invalid_dotenv_encoding_raises_configuration_error(tmp_path: Path) -> None:
+    (tmp_path / ".env").write_bytes(b"SETTING=\xff\n")
+
+    with pytest.raises(ConfigurationError, match="Invalid runtime configuration") as exc_info:
+        EnvSettingsAdapter().load()
+
+    assert "UnicodeDecodeError" not in "".join(traceback.format_exception(exc_info.value))
+
+
 def test_invalid_configuration_traceback_does_not_expose_input(tmp_path: Path) -> None:
     sensitive_value = "test-secret-42"
     (tmp_path / ".env").write_text(f"UNRELATED_SECRET={sensitive_value}\n", encoding="utf-8")

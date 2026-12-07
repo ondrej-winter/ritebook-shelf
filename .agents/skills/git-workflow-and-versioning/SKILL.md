@@ -2,8 +2,8 @@
 name: git-workflow-and-versioning
 description: Use version control intentionally with small changes, clear branches, atomic commits, safe history operations, useful summaries, and validation before merge or handoff.
 metadata:
-  version: "1.3.4"
-  last-verified: "2026-12-07T20:17:18Z"
+  version: "1.3.5"
+  last-verified: "2026-12-07T20:32:14Z"
 ---
 
 # Git Workflow and Versioning
@@ -101,6 +101,11 @@ Before each commit:
 git --no-pager diff --staged
 <relevant_validation_command>
 ```
+
+If a file is partially staged, tests in the working tree may exercise lines the
+commit will omit. Inspect both diffs. When those lines affect the result, run
+the check against a disposable copy of the staged snapshot or report which
+snapshot you tested. Preserve the user's staging while doing so.
 
 Do not commit secrets, local environment files, build artifacts, or unrelated
 temporary files.

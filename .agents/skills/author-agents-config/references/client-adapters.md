@@ -55,8 +55,10 @@ not load project `AGENTS.md` directly.
 Use `/memory` to inspect loaded instruction paths where the installed version
 supports that display. If direct loading is unavailable, or an applicable
 `CLAUDE.md` is retained under `claude-md-or-agents-md` or `claude-md`, use the
-bundled `@AGENTS.md` adapter as a fallback. `managed-only` excludes that project
-adapter too. Neither native root loading nor root import itself loads every
+bundled import adapter as a fallback. Resolve the import relative to the file
+containing it. A root `CLAUDE.md` imports `@AGENTS.md`. An existing
+`.claude/CLAUDE.md` imports the same root policy with `@../AGENTS.md`.
+`managed-only` excludes that project adapter too. Neither native root loading nor root import itself loads every
 descendant instruction file. Native nested `AGENTS.md` loads when the Read tool
 opens a file in that subtree; under the default setting, applicable Claude files
 can displace it. Test scoped behavior separately.

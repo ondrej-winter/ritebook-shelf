@@ -14,7 +14,8 @@ settings tests.
 
 ## Notes
 
-- `.env` files are supported for local development.
+- The optional `.env` file uses UTF-8. A file read or decoding failure raises
+  the application's configuration error.
 - Process environment overrides `.env`, then declared defaults apply. Names are
   case-insensitive. Either supported process spelling overrides either file
   spelling. Within one source, the prefixed variable takes priority over the field name.

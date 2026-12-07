@@ -52,6 +52,11 @@ two edits while the watch is asleep must leave both settings in the latest
 snapshot. Use a queued transfer when every individual change matters. See
 [updateApplicationContext](https://developer.apple.com/documentation/watchconnectivity/wcsession/updateapplicationcontext%28_%3A%29).
 
+Move an incoming `WCSessionFile` synchronously to app-owned storage if later
+processing needs it. The system deletes the temporary file when the delegate
+returns. Handle a failed move before reporting receipt as durable. Dispatch
+subsequent processing with the saved URL. [File receipt callback](https://developer.apple.com/documentation/watchconnectivity/wcsessiondelegate/session%28_%3Adidreceive%3A%29).
+
 Delegate callbacks arrive on a background thread. Cross into the appropriate
 isolation before changing UI state. See [WCSession](https://developer.apple.com/documentation/watchconnectivity/wcsession).
 Keep useful operation when the phone is unreachable or the companion is absent;

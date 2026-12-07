@@ -2,8 +2,8 @@
 name: using-agnostic-software-development-skills
 description: Discover and invoke technology-agnostic software development skills. Use when starting general engineering work or deciding which reusable workflow skill applies to a task.
 metadata:
-  version: "2.6.0"
-  last-verified: "2026-12-07T20:17:06Z"
+  version: "2.6.1"
+  last-verified: "2026-12-07T20:32:34Z"
 ---
 
 # Using Agnostic Software Development Skills
@@ -153,15 +153,10 @@ Sycophancy is a failure mode. "Of course!" followed by implementing a bad idea h
 
 ### 4. Enforce Simplicity
 
-Your natural tendency is to overcomplicate. Actively resist it.
-
-Before finishing any implementation, ask:
-
-- Can this be done in fewer lines?
-- Are these abstractions earning their complexity?
-- Would a staff engineer look at this and say "why didn't you just..."?
-
-If you build 1000 lines and 100 would suffice, you have failed. Prefer the boring, obvious solution. Cleverness is expensive.
+Check whether a maintainer can trace the behavior, understand the names and
+verify the result. When an abstraction adds indirection, identify the contract
+or repeated work that justifies it. Preserve readable branches and explicit
+failure handling when shortening them would hide the behavior.
 
 ### 5. Maintain Scope Discipline
 
@@ -177,7 +172,10 @@ Do not:
 
 ### 6. Verify, Don't Assume
 
-Every skill includes a verification step. A task is not complete until verification passes. "Seems right" is never sufficient — there must be evidence (passing tests, build output, runtime data).
+Match the evidence to the requested result. A review can cite a reachable
+failure path in a diff. A plan can trace a requirement to a task and its
+acceptance check. For executed behavior, report the test, build or observation
+that demonstrated it. Mark any required observation still outstanding.
 
 ## Failure Modes to Avoid
 

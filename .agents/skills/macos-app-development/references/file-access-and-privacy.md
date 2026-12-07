@@ -9,7 +9,11 @@
   [Protected resources](https://developer.apple.com/documentation/bundleresources/protected-resources),
   [Hardened Runtime](https://developer.apple.com/documentation/security/hardened-runtime).
 - Use system open and save panels or SwiftUI file import and export for user-chosen
-  paths. Grant read-only access when sufficient. When a sandboxed app needs to
+  paths. Grant read-only access when sufficient. For a URL delivered by an AppKit
+  open or save panel, or by dropping a file on the Dock icon, macOS starts
+  security-scoped access. Call `stopAccessingSecurityScopedResource()` when the
+  operation finishes. Follow the specific picker API's contract for other URLs.
+  When a sandboxed app needs to
   reopen a user-selected file across launches, use the appropriate security-scoped
   bookmark, resolve it, and hold access for the duration of the operation. Balance
   each successful `startAccessingSecurityScopedResource()` with

@@ -2,8 +2,8 @@
 name: context-engineering
 description: Curate project, task, source, validation, and conversation context so agent work follows real conventions and stays focused. Use when starting or switching tasks, resolving stale or conflicting assumptions, or recovering from poor output.
 metadata:
-  version: "1.2.1"
-  last-verified: "2026-11-14T19:02:34+00:00"
+  version: "1.2.2"
+  last-verified: "2026-12-07T20:31:59Z"
 ---
 
 # Context Engineering
@@ -161,7 +161,10 @@ secret references instead of copying live values into prompts or durable notes.
 
 ### 7. Surface ambiguity instead of guessing
 
-When context conflicts, state the conflict and ask for a decision.
+When context conflicts, check each source's scope, authority and revision.
+A current manifest can settle a stale README command. A later explicit user
+decision can settle a superseded preference. Record the evidence that resolved
+the conflict. Ask for a decision when the remaining choice belongs to the user.
 
 Use a concise format:
 

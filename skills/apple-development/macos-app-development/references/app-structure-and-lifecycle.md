@@ -21,7 +21,7 @@
   and network operations off the UI path where appropriate, and scope their results
   to the owning window or service so late completions cannot update stale views.
   [NSApplicationDelegate](https://developer.apple.com/documentation/appkit/nsapplicationdelegate),
-  [AppKit state restoration](https://developer.apple.com/documentation/appkit/restoring-your-app-s-state-with-appkit).
+  [AppKit state restoration](https://developer.apple.com/documentation/AppKit/restoring-your-app-s-state-with-appkit).
 
 ## User-owned documents
 

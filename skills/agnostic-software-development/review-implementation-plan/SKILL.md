@@ -2,8 +2,8 @@
 name: review-implementation-plan
 description: Review and update an existing implementation plan for completeness, ambiguity, sequencing, risks, dependencies, validation, readiness labeling, and handoff before coding.
 metadata:
-  version: "1.4.0"
-  last-verified: "2026-12-07T20:17:06Z"
+  version: "1.4.1"
+  last-verified: "2026-12-07T20:32:33Z"
 ---
 
 # Review Implementation Plan
@@ -43,9 +43,9 @@ reviewed revision inline unless a destination is already authorized; do not
 require a file merely to review the supplied content.
 
 Use the plan path supplied by the user or established by repository context. Do
-not assume a filename or invent a repository path. If neither a plan file nor
-inline plan is supplied or identifiable, ask for the plan. When no plan exists and requirements are clear,
-use `planning-and-task-breakdown` to create one before reviewing it.
+not assume a filename or invent a repository path. For a review of a missing
+plan, ask for the artifact. When the request includes plan creation and the
+requirements are clear, use `planning-and-task-breakdown` to create it.
 
 Record unresolved decisions explicitly in the plan. Preserve the project's
 lifecycle vocabulary and apply its transition rules. Name the task IDs that can
@@ -178,9 +178,9 @@ implementation owner or audience when relevant, unresolved blockers, and deferre
 backlog items that should not block the first pass.
 
 Do not recommend affected tasks while their blocking questions remain unresolved.
-Follow the repository or execution environment's approval policy before moving
-from planning to implementation. If no approver is available, hand off the
-updated plan with assumptions and blockers labeled explicitly.
+Return the readiness decision to the caller. A plan-only request ends at this
+handoff. In an already authorized implementation workflow, the caller can
+resume ready tasks subject to the project's actual approval requirements.
 
 ## Output checklist
 

@@ -2,8 +2,8 @@
 name: write-python-docstrings
 description: Write or revise concise Google-style Python docstrings and inline comments when contracts, invariants, or non-obvious behavior need explanation.
 metadata:
-  version: "1.1.3"
-  last-verified: "2026-11-13T17:53:28+00:00"
+  version: "1.1.4"
+  last-verified: "2026-12-07T20:33:39Z"
 ---
 
 # Write Python Docstrings
@@ -119,7 +119,9 @@ Before finishing, remove documentation that:
 Re-read each docstring beside the implementation and confirm that parameter names,
 return behavior, yielded values, exceptions, side effects, and constraints agree
 with the code. Run the narrowest available documentation lint, format, type-check,
-or test command that covers the changed Python files. If the project has no
+or test command that covers the changed Python files. Exercise changed examples
+through the documented public import. Use the project's doctest command where
+configured and check expected output against the supported runtime. If the project has no
 applicable automated check, report the manual review instead.
 
 ## Output checklist

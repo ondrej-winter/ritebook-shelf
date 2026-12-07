@@ -2,8 +2,8 @@
 name: security-and-hardening
 description: Hardens software against vulnerabilities. Use when handling untrusted input, authentication, authorization, sensitive data, dependencies, or external integrations.
 metadata:
-  version: "1.3.0"
-  last-verified: "2026-12-07T20:17:06Z"
+  version: "1.3.1"
+  last-verified: "2026-12-07T20:32:34Z"
 ---
 
 # Security and Hardening
@@ -182,9 +182,9 @@ class CreateTask:
     priority: str
 
     def validate(self) -> None:
-        if not 1 <= len(self.title.strip()) <= 200:
-            raise ValueError("title must be 1 to 200 characters")
-        if self.priority not in {"low", "medium", "high"}:
+        if not isinstance(self.title, str) or len(self.title) > 200 or not self.title.strip():
+            raise ValueError("title must contain text and be at most 200 characters")
+        if not isinstance(self.priority, str) or self.priority not in {"low", "medium", "high"}:
             raise ValueError("priority is invalid")
 ```
 

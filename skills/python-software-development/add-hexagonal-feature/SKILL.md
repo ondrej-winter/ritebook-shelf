@@ -2,8 +2,8 @@
 name: add-hexagonal-feature
 description: Implement a new vertical feature slice or use case in a Python hexagonal project, including domain modeling, ports, application service, adapters when needed, and tests.
 metadata:
-  version: "1.3.1"
-  last-verified: "2026-11-14T19:06:15+00:00"
+  version: "1.3.2"
+  last-verified: "2026-12-07T20:33:16Z"
 ---
 
 # Add a Hexagonal Vertical Feature Slice
@@ -152,8 +152,8 @@ def test_<use_case_name>_happy_path() -> None:
     assert len(repo.saved) == 1
 ```
 
-TDD is encouraged when it fits the change. Writing tests before the
-implementation is fine and often preferable.
+For a test-driven increment, use the failing behavior test from the start of
+the slice here and run it through the implemented use case.
 
 - Prefer a hand-written fake for outbound ports. Use `MagicMock` only when a
   narrow interaction assertion is clearer than asserting on fake state.

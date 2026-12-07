@@ -2,8 +2,8 @@
 name: code-simplification
 description: Simplify working code without changing behavior by reducing unnecessary complexity, improving names and structure, preserving project conventions, and validating each refactoring step.
 metadata:
-  version: "1.1.9"
-  last-verified: "2026-12-07T20:17:18Z"
+  version: "1.1.10"
+  last-verified: "2026-12-07T20:31:59Z"
 ---
 
 # Code Simplification
@@ -16,11 +16,11 @@ Every simplification must preserve inputs, outputs, side effects, ordering, erro
 behavior, and compatibility-sensitive contracts unless the user explicitly asks
 for a behavior change.
 
-Completing a simplification requires authorized edits and checks that establish
-and preserve relevant behavior. If those checks cannot run, return a review or
-proposed diff only if independently useful, labeled review-only and
-runtime-unverified. Do not apply the refactor or claim behavior preservation;
-report the workflow as blocked if changed code is required.
+Choose evidence that can distinguish the old and new behavior. For a local
+rename, compare symbol bindings and check every use. For a change to evaluation
+order, exercise the affected branch and its side effects. If a necessary check
+cannot run, identify which changes you can substantiate independently. Defer
+any change whose equivalence depends on the missing evidence.
 
 ## When to use this skill
 

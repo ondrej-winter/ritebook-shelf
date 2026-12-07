@@ -13,6 +13,7 @@ from example_app.features.runtime_configuration.application.dtos.app_settings im
 )
 from example_app.features.runtime_configuration.application.exceptions import ConfigurationError
 
+CONFIGURATION_LOAD_ERRORS = (ValidationError, OSError, UnicodeDecodeError)
 BLANK_TEXT_ERROR = "must not be blank"
 ENV_PREFIX = "EXAMPLE_APP"
 REQUIRED_SECRET_ALIAS = f"{ENV_PREFIX}_REQUIRED_SECRET"
@@ -73,5 +74,5 @@ def load_settings_from_env() -> EnvSettings:
     """Load and validate environment-backed settings."""
     try:
         return EnvSettings()  # type: ignore[call-arg]
-    except ValidationError:
+    except CONFIGURATION_LOAD_ERRORS:
         raise ConfigurationError(INVALID_CONFIGURATION_ERROR) from None

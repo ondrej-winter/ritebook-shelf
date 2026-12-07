@@ -2,8 +2,8 @@
 name: author-agents-config
 description: Initialize, audit, update, or synchronize a repository's coding-agent instructions and client adapters. Use for AGENTS.md, scoped instructions, CLAUDE.md, .clinerules, .cline/rules, Copilot instructions, or migrations between agent configuration layouts. Keep shared policy canonical and adapters minimal. Not for authoring reusable SKILL.md capabilities, defining agent personas, ordinary application changes, or configuring runtime permissions.
 metadata:
-  version: "1.4.0"
-  last-verified: "2026-12-07T20:17:18Z"
+  version: "1.4.1"
+  last-verified: "2026-12-07T20:31:59Z"
 ---
 
 # Author agents config
@@ -164,7 +164,8 @@ scope: do not inject every nested policy into the global context for convenience
 For Claude Code, test native `AGENTS.md` discovery first when the installed
 version, session, settings, and applicable `CLAUDE.md` files permit it. Add the
 [claude-adapter.md.template](assets/claude-adapter.md.template) import only as a
-fallback. Do not assume either native root loading or a root import also exposes
+fallback. Adjust its relative path for the adapter's actual directory.
+Do not assume either native root loading or a root import also exposes
 every nested `AGENTS.md`.
 
 For a fresh Cline setup, install the exact `assets/clinerules/` scaffold for

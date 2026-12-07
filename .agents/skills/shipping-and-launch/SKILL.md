@@ -2,8 +2,8 @@
 name: shipping-and-launch
 description: Prepare production launches with risk-based readiness checks, staged rollout, monitoring, and an explicit recovery strategy. Use before deploying a feature, migration, or other production change.
 metadata:
-  version: "1.6.8"
-  last-verified: "2026-12-07T20:17:06Z"
+  version: "1.6.9"
+  last-verified: "2026-12-07T20:32:34Z"
 ---
 
 # Shipping and Launch
@@ -201,7 +201,8 @@ Before an executed deployment:
 - [ ] Runtime release control configured (if applicable)
 - [ ] Recovery strategy documented
 - [ ] Monitoring views and alerts set up
-- [ ] Team notified of deployment
+- [ ] Any required release notification has an owner, audience and channel.
+      Record delivery when sending was authorized and observed.
 
 After deploying:
 

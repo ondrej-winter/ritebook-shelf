@@ -12,7 +12,7 @@ trap 'rm -rf "$scratch"' EXIT
 
 # Check static project dependencies against the wheel, including version bounds
 # and markers. Optional extras may add metadata beyond the base requirements.
-uv run --frozen --group dev python - "$1" <<'PY'
+uv run --locked --group dev python - "$1" <<'PY'
 import sys
 from email.parser import BytesParser
 from pathlib import Path
@@ -32,7 +32,7 @@ if missing:
     raise SystemExit("Wheel metadata omits project requirements: " + ", ".join(sorted(map(str, missing))))
 PY
 
-uv export --frozen --no-dev --no-emit-project --no-hashes --output-file "$scratch/constraints.txt" >/dev/null
+uv export --locked --no-dev --no-emit-project --no-hashes --output-file "$scratch/constraints.txt" >/dev/null
 uv venv "$scratch/venv"
 uv pip install --constraint "$scratch/constraints.txt" --python "$scratch/venv/bin/python" "$1"
 uv pip check --python "$scratch/venv/bin/python"
