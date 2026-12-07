@@ -2,8 +2,8 @@
 name: documentation-and-adrs
 description: Decide whether durable documentation is needed, choose the right documentation artifact, and route ADR or project documentation work to the appropriate specialized skill.
 metadata:
-  version: "1.3.4"
-  last-verified: "2026-11-14T19:03:16+00:00"
+  version: "1.4.0"
+  last-verified: "2026-12-07T20:17:18Z"
 ---
 
 # Documentation and ADRs
@@ -35,6 +35,8 @@ Use a specialized skill directly when the needed artifact is already clear:
   or indexing an architecture decision record.
 - Use `update-project-docs` when the main task is updating README, changelog,
   usage, configuration, migration, operational, or troubleshooting documentation.
+- Use `author-agents-config` for repository agent instructions, scoped policy,
+  or client adapters.
 
 ## Steps
 
@@ -73,6 +75,9 @@ Use the narrowest skill that owns the concrete mechanics:
 - For durable architectural, product, data, security, or workflow decisions, use
   `write-adr`.
 - For reader-facing project documentation updates, use `update-project-docs`.
+- For repository agent policy and client adapters, use `author-agents-config`.
+  Pass the current canonical owner, affected directory or client, and the
+  requested initialization, audit, update, or synchronization scope.
 - For public or cross-boundary interfaces, document the interface contract in the
   project’s preferred API, schema, command, event, or module documentation.
 - For operational procedures, create or update the runbook, alert response,
@@ -140,7 +145,8 @@ no owner or timeframe.
 
 ### 7. Validate and prune
 
-Before handoff:
+For advice or review, report the checks and proposed corrections. For an editing
+assignment, apply them to the requested artifacts before handoff:
 
 - remove commented-out code and obsolete docs
 - check links and referenced file names when practical
@@ -164,8 +170,10 @@ Before handoff:
 - documentation type fits the need
 - specialized ADR work is routed to `write-adr` when needed
 - project-facing documentation work is routed to `update-project-docs` when needed
+- repository agent instructions and adapters are routed to `author-agents-config`
+  with their existing owner and scope
 - interface docs describe contract and compatibility when relevant
 - inline comments explain intent rather than obvious mechanics
 - setup or workflow commands are verified or marked as examples when included
-- stale docs and commented-out code are removed
+- any stale material in scope is addressed according to the requested review or edit
 - validation evidence is documented before handoff

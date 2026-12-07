@@ -2,8 +2,8 @@
 name: using-agnostic-software-development-skills
 description: Discover and invoke technology-agnostic software development skills. Use when starting general engineering work or deciding which reusable workflow skill applies to a task.
 metadata:
-  version: "2.5.7"
-  last-verified: "2026-11-14T19:18:48+00:00"
+  version: "2.6.0"
+  last-verified: "2026-12-07T20:17:06Z"
 ---
 
 # Using Agnostic Software Development Skills
@@ -26,10 +26,11 @@ needs language or platform mechanics.
 5. Read the selected skill's execution requirements and fallbacks where they
    appear in its workflow. Before an execution-dependent step, confirm that the
    required repository, command, runtime, service, or review access is available.
-6. If required execution is unavailable, return a clearly labeled design- or
-   review-only artifact only when the skill documents one that is independently
-   useful. Otherwise report the workflow as blocked. Never count skipped required
-   execution as successful verification.
+6. If a capability is unavailable, follow the selected skill's evidence and
+   fallback rules. Retain locally implemented work and checks when external
+   verification is pending. Name the missing observation and its effect on
+   completion. A design or review artifact can satisfy a documented fallback.
+   Mark the affected step blocked when its required work cannot proceed.
 7. Follow each selected skill's remaining steps, including verification.
 8. Report the selected skills, execution status, validation evidence, bounded
    fallbacks, blockers, and remaining limitations in the task handoff.
@@ -47,7 +48,9 @@ Task arrives
 - Implementing a multi-file or non-minimal change: incremental-implementation
   - For each behavior change that automated tests can verify, apply test-driven-development inside the slice before implementation
   - Hexagonal architecture or vertical-slice boundary work: hexagonal-vertical-slices
-  - UI work: frontend-ui-engineering
+  - Browser-rendered UI: frontend-ui-engineering
+  - Native UI: the applicable platform skill when available
+  - Hybrid UI: verify the browser content and native integration on their respective surfaces
   - API work: api-and-interface-design
   - Need better context: context-engineering
   - Need doc-verified code: source-driven-development
@@ -68,6 +71,7 @@ Task arrives
 - Writing docs or ADRs: documentation-and-adrs
   - Need a project documentation update: update-project-docs
   - Need an architecture decision record: write-adr
+  - Need shared repository policy or client adapters: author-agents-config
 - Creating, updating, or reviewing skills: author-agent-skill
 - Creating, auditing, or synchronizing repository agent instructions and client adapters: author-agents-config
 - Deploying or launching: shipping-and-launch
@@ -75,12 +79,11 @@ Task arrives
 
 ## Workflow execution and relationship contract
 
-State runtime requirements in ordinary workflow prose near the step that needs
-them. Distinguish mandatory evidence from conditional enhancements. When required
-execution is unavailable, use only a documented bounded fallback and label it as
-design- or review-only and runtime-unverified. If no independently useful fallback
-exists, stop the affected workflow as blocked. Missing execution never proves an
-execution or verification acceptance criterion.
+State runtime requirements near the step that needs them. Preserve the
+specialist's distinction between completed local checks, outstanding external
+verification, design or review results, and blocked execution. For example, a
+local telemetry test can prove signal emission while collector delivery still
+requires observation. Missing required evidence keeps that criterion open.
 
 Use one of these relationship terms when catalog or workflow prose composes
 skills:

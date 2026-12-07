@@ -2,8 +2,8 @@
 name: python-build-extensible-cli
 description: Build or refactor an extensible product CLI for a Python hexagonal vertical-slice project, with a feature-neutral shell, feature-owned command contributions, bootstrap-owned composition, stable exit semantics, and tests. Use when multiple feature slices need to contribute commands without leaking parser or process concerns into application or domain code.
 metadata:
-  version: "1.2.2"
-  last-verified: "2026-11-14T19:20:02+00:00"
+  version: "1.3.0"
+  last-verified: "2026-12-07T20:19:45Z"
 ---
 
 # Build an Extensible Python CLI
@@ -106,6 +106,12 @@ adapters import a product CLI adapter package, keep the allowed surface tiny and
 consider an ADR with `write-adr`. Feature packages must not import shell parser,
 registry, runtime, or bootstrap implementation modules merely for convenience.
 
+When extending a `bootstrap-python-app` scaffold, migrate its two relevant
+Import Linter contracts with the code. Permit the concrete registrar to import
+only the public command contract, and the original nested launcher to call
+only the bootstrap entry point. Keep the remaining feature and generic shell
+restrictions in force. See the [migration example](references/product-cli-shell-pattern.md#upgrading-the-starter-cli).
+
 The contract should usually include:
 
 - a `Command` value with name, summary, optional description, parser configurer,
@@ -204,6 +210,12 @@ Expose the command through the project's normal script entrypoint, for example a
 `[project.scripts]` entry in `pyproject.toml`. When the package supports
 `python -m <app_name>`, make its `__main__.py` delegate to the same bootstrap
 `main()` function rather than duplicate CLI composition.
+
+Retain every established launcher, including the scaffold's
+`python -m <app_name>.adapters.inbound.cli`. Preserve its silent successful bare
+invocation. Parse help, version, and usage errors before loading settings or
+constructing services. A deliberate public behavior change needs an agreed
+migration and updated process-level tests.
 
 ### 7. Test from the right boundaries
 

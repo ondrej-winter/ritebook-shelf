@@ -2,8 +2,8 @@
 name: author-agents-config
 description: Initialize, audit, update, or synchronize a repository's coding-agent instructions and client adapters. Use for AGENTS.md, scoped instructions, CLAUDE.md, .clinerules, .cline/rules, Copilot instructions, or migrations between agent configuration layouts. Keep shared policy canonical and adapters minimal. Not for authoring reusable SKILL.md capabilities, defining agent personas, ordinary application changes, or configuring runtime permissions.
 metadata:
-  version: "1.3.1"
-  last-verified: "2026-11-14T19:01:51+00:00"
+  version: "1.4.0"
+  last-verified: "2026-12-07T20:17:18Z"
 ---
 
 # Author agents config
@@ -39,17 +39,17 @@ Paths below are relative to this skill's directory, not the target repository.
 
 ## 1. Establish intent and scope
 
-Infer the mode from the full request. An audit alone is read-only; "audit and
-improve" or "review and fix" authorizes inspection followed by scoped `update`
-work. An explicit no-edit constraint takes precedence. Do not stop at findings
-when repairs are already requested.
+Infer the mode from the full request. An audit preserves the configuration under
+review and delivers findings in the requested location. "Audit and improve" or
+"review and fix" authorizes inspection followed by scoped `update` work. An
+explicit no-edit constraint takes precedence.
 
 | Mode | Permitted work |
 | --- | --- |
 | `init` | Establish missing canonical instructions and requested client support. Preserve existing configuration. |
 | `update` | Inspect and improve instructions within the requested scope; reconcile affected adapters. |
 | `sync` | Reconcile adapters and existing skill discovery wiring. Do not change canonical policy or skill content. |
-| `audit` | Inspect and report only. Do not modify repository files or configuration. |
+| `audit` | Preserve the configuration. Return findings in the response or write the explicitly requested report file. |
 
 Resolve the repository/workspace boundary, selected clients and surfaces,
 existing canonical sources for instructions and skills, and explicit constraints

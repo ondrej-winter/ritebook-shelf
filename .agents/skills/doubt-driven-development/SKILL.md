@@ -2,8 +2,8 @@
 name: doubt-driven-development
 description: Cross-examine non-trivial decisions with a fresh, adversarial review loop before they stand, especially when correctness, safety, migration risk, or unfamiliar code makes overconfidence costly.
 metadata:
-  version: "1.3.1"
-  last-verified: "2026-11-14T18:43:36+00:00"
+  version: "1.3.2"
+  last-verified: "2026-12-07T20:17:18Z"
 ---
 
 # Doubt-Driven Development
@@ -116,10 +116,14 @@ not verify later edits; keep unresolved findings visible at handoff.
 
 ### 5. Iterate with a stop condition
 
-If actionable findings exist, update the artifact and run another bounded cycle.
+For a review-only assignment, return the reconciled findings and any requested
+proposed revision. Preserve the reviewed artifact and report open issues to the
+owner. For an authorized editing assignment, address actionable findings within
+scope and run another bounded cycle on the revised artifact.
 
 Stop when:
 
+- a review-only assignment has delivered its reconciled findings
 - findings are trivial or already considered
 - three cycles have completed
 - the user explicitly accepts the remaining risk
@@ -164,7 +168,8 @@ For any external review tool or service:
 - artifact and contract are isolated
 - review prompt is adversarial and issues-focused
 - findings are classified against the artifact text
-- actionable issues were fixed or escalated
+- actionable issues are reported in a review or fixed within an authorized
+  editing assignment, with remaining issues identified
 - accepted trade-offs are documented
 - stop condition is met
 - any external review was authorized and scoped safely

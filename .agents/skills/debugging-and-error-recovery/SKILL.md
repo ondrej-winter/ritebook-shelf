@@ -2,8 +2,8 @@
 name: debugging-and-error-recovery
 description: Diagnose failures systematically by preserving evidence, reproducing the issue, localizing and reducing the cause, fixing the root problem, adding a guard, and verifying recovery. Use when tests, builds, runtime behavior, or recovery attempts fail or behave unexpectedly.
 metadata:
-  version: "1.3.3"
-  last-verified: "2026-11-14T19:14:48+00:00"
+  version: "1.4.0"
+  last-verified: "2026-12-07T20:17:18Z"
 ---
 
 # Debugging and Error Recovery
@@ -15,7 +15,8 @@ unrelated changes.
 
 A completed recovery requires reproduction or equivalent direct evidence, a
 supported root-cause explanation, a fix or explicit recovery action, and rerun
-evidence.
+evidence. For an automatable regression, establish the failing guard before
+applying the fix.
 
 If required reproduction environment, data, credentials, or command access is
 unavailable, provide diagnosis-only triage if useful: preserve evidence, name
@@ -49,8 +50,8 @@ When anything unexpected happens:
    reproduction steps.
 3. Reproduce the issue or document why it cannot be reproduced.
 4. Localize and reduce the failure.
-5. Fix the root cause, not the symptom.
-6. Add a guard against recurrence.
+5. For an automatable regression, run a focused failing assertion on the reduced case.
+6. Fix the root cause and complete the appropriate recurrence guard.
 7. Verify the original scenario and relevant regression checks.
 
 Do not push past a failing test or broken build to continue unrelated work.
@@ -125,6 +126,12 @@ Create a minimal failing case.
 
 A reduced case makes the root cause easier to prove and prevents symptom fixes.
 
+When an automated check can capture the regression, use the existing failing
+test or turn the reduced case into a focused assertion. Run it on the faulty
+revision and confirm it fails for the expected reason. This supplies the RED
+evidence for `test-driven-development`. A setup error or a different failure
+needs diagnosis before editing the behavior.
+
 ### 5. Fix the root cause
 
 Ask why the failure happens until the answer explains the underlying defect, not
@@ -137,10 +144,11 @@ skipping failing checks.
 If the fix requires a behavior, schema, dependency, or workflow decision outside
 the task scope, stop and ask.
 
-### 6. Guard against recurrence
+### 6. Confirm the recurrence guard
 
-Add the narrowest useful guard that would have failed before the fix and passes
-after it.
+Rerun the same regression assertion after the fix and confirm it passes.
+For operational or manual recovery, use the narrowest feasible guard and name
+any limits on reproducing or exercising it safely.
 
 Possible guards include:
 

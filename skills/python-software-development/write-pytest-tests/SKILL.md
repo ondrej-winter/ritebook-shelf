@@ -2,8 +2,8 @@
 name: write-pytest-tests
 description: Write or refactor Python tests when pytest-native style, focused scenarios, and deterministic setup are needed.
 metadata:
-  version: "1.2.0"
-  last-verified: "2026-11-13T18:35:19+00:00"
+  version: "1.3.0"
+  last-verified: "2026-12-07T20:19:45Z"
 ---
 
 # Write Pytest Tests
@@ -29,7 +29,11 @@ change.
 ### 2. Choose the smallest useful test scope
 
 - Prefer fast, isolated unit tests by default.
-- Use integration tests only for explicit boundaries that touch real I/O.
+- Use integration tests for an explicit boundary between components. An
+  in-process transport client can exercise routing, mapping, and wiring.
+  A stubbed port covers the adapter. A wired use case also checks application
+  behavior. Use real isolated I/O when the claim depends on a driver, protocol,
+  persistence, or other behavior that the in-process check cannot observe.
 - Keep each test deterministic and able to run in any order.
 - Test one behavior per test.
 

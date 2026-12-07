@@ -2,8 +2,8 @@
 name: review-implementation-plan
 description: Review and update an existing implementation plan for completeness, ambiguity, sequencing, risks, dependencies, validation, readiness labeling, and handoff before coding.
 metadata:
-  version: "1.3.5"
-  last-verified: "2026-11-14T19:17:17+00:00"
+  version: "1.4.0"
+  last-verified: "2026-12-07T20:17:06Z"
 ---
 
 # Review Implementation Plan
@@ -47,8 +47,10 @@ not assume a filename or invent a repository path. If neither a plan file nor
 inline plan is supplied or identifiable, ask for the plan. When no plan exists and requirements are clear,
 use `planning-and-task-breakdown` to create one before reviewing it.
 
-Record unresolved decisions explicitly in the plan rather than inventing
-answers. Every updated plan must include one readiness label:
+Record unresolved decisions explicitly in the plan. Preserve the project's
+lifecycle vocabulary and apply its transition rules. Name the task IDs that can
+proceed in the recorded state. When the project has no lifecycle, use one of
+these readiness labels:
 
 - `Ready`: the plan is specific enough to implement with known validation
 - `Needs revision`: the plan has gaps, but they can be resolved without changing
@@ -63,7 +65,7 @@ that implementation has passed its checks.
 
 After updating the plan, return a concise handoff organized as:
 
-1. readiness label and brief rationale
+1. project lifecycle state or default readiness label, rationale and executable task IDs
 2. plan path and sections changed
 3. unresolved questions and decisions, with an owner when known
 4. required validation checks
@@ -167,7 +169,7 @@ For an editable plan, apply findings directly to its file or supplied inline tex
 - add omitted tasks, dependencies, risks, validation, or handoff information
 - record unresolved questions without guessing their answers
 - reorder tasks only when the dependency or safety rationale is clear
-- assign exactly one readiness label based on the unresolved findings
+- record readiness using the project's lifecycle or the default labels above
 - do not implement any task from the plan
 
 Re-read the updated plan and verify that it represents the findings accurately.
@@ -195,5 +197,5 @@ updated plan with assumptions and blockers labeled explicitly.
 - review findings are reflected in the revised plan, or in the requested
   review-only report when edits are excluded
 - the updated plan was re-read after editing
-- exactly one readiness label is present and supported by the findings
+- the recorded state and executable tasks follow the applicable lifecycle
 - no implementation work was started

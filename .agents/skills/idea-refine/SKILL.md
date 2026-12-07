@@ -2,8 +2,8 @@
 name: idea-refine
 description: Refine raw ideas into actionable concepts through divergent exploration, convergent evaluation, assumption testing, and a final one-page brief. Use when an idea is vague, over-scoped, solution-led, or needs pressure-testing before planning or implementation.
 metadata:
-  version: "2.0.2"
-  last-verified: "2026-11-14T19:04:04+00:00"
+  version: "2.0.3"
+  last-verified: "2026-12-07T20:17:06Z"
 ---
 
 # Idea Refine
@@ -20,9 +20,8 @@ Use this skill when:
 - the idea is promising but vague
 - the user is anchored on a solution before the problem is clear
 - several possible directions exist and the user needs help choosing
-- a plan needs stress-testing before implementation
-- the user asks to ideate, refine an idea, sharpen a concept, or stress-test a
-  plan
+- the proposed concept or MVP needs pressure-testing
+- the user asks to ideate, refine an idea, or sharpen a concept
 
 Do not use this skill when:
 
@@ -30,6 +29,10 @@ Do not use this skill when:
 - the task is a mechanical edit, bug fix, rename, or formatting pass
 - the user has already provided a validated concept and wants execution planning
 - there is no live user available to answer clarifying questions
+
+When a user asks to stress-test an implementation plan for sequencing,
+dependencies or verification, select `review-implementation-plan` if available.
+If it is unavailable, identify the plan review still needed.
 
 Use `interview-me` first when the underlying intent is still uncertain or the
 request may be a conventional proxy for a different outcome. Use this skill when

@@ -2,8 +2,8 @@
 name: deprecation-and-migration
 description: Plan and execute safe deprecations, migrations, replacements, and removals by measuring usage, supporting consumers, preserving compatibility, and making evidence-based removal decisions.
 metadata:
-  version: "1.4.2"
-  last-verified: "2026-11-14T19:15:05+00:00"
+  version: "2.0.0"
+  last-verified: "2026-12-07T20:17:18Z"
 ---
 
 # Deprecation and Migration
@@ -155,7 +155,8 @@ Removal owner: <owner or decision maker>
 Migration deadline: <date or none>
 Affected consumers: <known scope>
 Removal criteria: <evidence, support window, approvals, and risk acceptance>
-Evidence classification: <proven zero usage, no known active consumers, or remaining usage cannot be observed>
+Evidence classification: <observed active usage, proven zero usage, no known active consumers, or remaining usage cannot be observed>
+Observation coverage: <population, window and blind spots>
 Migration steps:
 
 1. <step>
@@ -182,17 +183,21 @@ over leaving consumers to infer the work.
 
 ### 7. Make an evidence-based removal decision
 
-Before removal, classify the strongest conclusion the available evidence supports:
+Before removal, classify the strongest conclusion the available evidence supports.
+Record observation coverage separately so gaps cannot hide a confirmed caller.
 
+- **Observed active usage:** one or more consumers still use the old surface.
+  Record the consumers or cohorts, evidence, owner and migration or exception
+  status. This classification takes precedence whenever active use is observed.
 - **Proven zero usage:** the consumer population is controlled, measurement is
   sufficiently complete, and a representative observation window shows no active
   usage.
 - **No known active consumers:** available telemetry, dependency checks, repository
   searches, records, and owner outreach found no active consumer, but coverage is
   incomplete.
-- **Remaining usage cannot be observed:** consumers may exist outside available
-  telemetry or organizational control, such as public APIs, offline clients,
-  distributed installations, or externally owned integrations.
+- **Remaining usage cannot be observed:** the relevant consumer population is
+  outside available observation, such as offline clients or externally owned
+  installations. Record what prevents observation.
 
 Do not claim proven zero usage when the consumer population or measurement coverage
 is incomplete. Record the evidence sources, observation window, blind spots, and
@@ -206,7 +211,12 @@ For every classification, verify:
 - stakeholders accept the removal timing
 
 Require proven zero usage when consumers are controlled and measurement is
-sufficiently complete. Otherwise, removal may proceed only when:
+sufficiently complete. Confirmed active use in that population holds removal
+until migration and a new observation window establish zero use. For other
+populations, keep the old path available while confirmed consumers migrate.
+A decision to end support with a known active consumer must identify the
+impact, that consumer's disposition, and the decision maker's explicit
+exception. Removal of an incompletely observable surface also requires:
 
 - the documented support window and migration deadline have elapsed
 - affected audiences received reasonable migration notice through available
@@ -246,8 +256,10 @@ Retain any durable migration or historical notice that consumers still need.
 - advisory or compulsory status is documented
 - migration guide and support path exist
 - consumers are migrated incrementally where needed
-- removal evidence is classified as proven zero usage, no known active
-  consumers, or remaining usage cannot be observed
+- removal evidence records observed active usage, proven zero usage, no known
+  active consumers, or remaining usage that cannot be observed, alongside coverage
+- known active consumers have migration work or an explicitly recorded
+  disposition before an approved end of support
 - proven zero usage is required where consumers and measurement are controlled;
   otherwise the support window, notice, approval, and residual-risk gates are met
 - old code, tests, docs, configuration, and notices are cleaned up

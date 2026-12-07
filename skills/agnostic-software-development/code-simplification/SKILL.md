@@ -2,8 +2,8 @@
 name: code-simplification
 description: Simplify working code without changing behavior by reducing unnecessary complexity, improving names and structure, preserving project conventions, and validating each refactoring step.
 metadata:
-  version: "1.1.8"
-  last-verified: "2026-11-14T19:14:16+00:00"
+  version: "1.1.9"
+  last-verified: "2026-12-07T20:17:18Z"
 ---
 
 # Code Simplification
@@ -202,11 +202,16 @@ if user.is_active and user.email_verified and not user.is_locked:
 
 # After
 can_receive_notification = (
-    user.is_active and user.email_verified and not user.is_locked
+    bool(user.is_active) and bool(user.email_verified) and not user.is_locked
 )
 if can_receive_notification:
     send_notification(user)
 ```
+
+Python's `and` can return a falsey operand. Converting each predicate to a
+Boolean at its original decision point preserves short-circuit order and avoids
+a second truth check on an object when the named result is used. For fields
+already guaranteed to be Boolean, the explicit conversions are unnecessary.
 
 ## Red flags
 

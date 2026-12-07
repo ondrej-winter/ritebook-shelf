@@ -66,6 +66,12 @@ confirmation turn rather than switching to bare prose:
 Do not add the complete X/Y evidence model merely to formalize this single
 resolved boundary.
 
+If the user instead says, "Choose filtered or all rows for me, within existing
+report permissions," choose within that scope. A filtered export matches what
+the viewer currently sees. Record the delegation and that rationale in the
+restatement, then confirm the resulting intent. A request to include rows the
+viewer cannot currently access would require a separate decision.
+
 ## Medium ambiguity: start light, then escalate
 
 Request:

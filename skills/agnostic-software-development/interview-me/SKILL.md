@@ -2,8 +2,8 @@
 name: interview-me
 description: Reduce uncertainty about a user's underlying intent through an adaptive XY-problem interview that scales from concise clarification to a full evidence-based model. Use when an ask is underspecified, solution-led, has material unresolved trade-offs, or the user explicitly requests an interview before idea refinement, specification, planning, or implementation.
 metadata:
-  version: "2.1.2"
-  last-verified: "2026-11-14T19:16:37+00:00"
+  version: "2.2.0"
+  last-verified: "2026-12-07T20:17:06Z"
 ---
 
 # Interview Me
@@ -259,10 +259,14 @@ practice" by asking for the decision, threshold, failure mode, or trade-off they
 represent. When convention may be masking preference, ask what result the user
 would choose if the named solution were not required.
 
-When a user delegates a material choice with "whatever you think is best," record
-the delegation as evidence, present the relevant options and consequences, then
-ask them to choose or explicitly authorize an assumption. Delegation alone does
-not resolve the trade-off.
+When the user delegates a choice, identify which decision and constraints the
+delegation covers. Choose within those bounds, record the instruction, selected
+option and rationale, and carry them into the intent restatement and handoff.
+For example, delegating the export row scope within existing permissions allows
+the interviewer to choose filtered rows and explain why. Ask a focused question
+if the delegated boundary is unclear or the choice would exceed it. Confirmation
+of the final interview restatement covers the resulting intent without reopening
+the delegated decision.
 
 ### 4. Separate intent questions from factual questions
 
@@ -307,6 +311,9 @@ ACCEPTED ASSUMPTIONS: <user-authorized assumptions, or none>
 OPEN QUESTIONS / BLOCKERS: <unresolved items and impact, or none>
 NEXT STEP: <idea-refine | spec-driven-development | source-driven-development | other>
 ```
+
+Include the choice, authority, bounds and rationale in the handoff when the
+user delegated a decision.
 
 Ask for direct confirmation. A clear approval of the concrete restate, including
 "yes," "approved," or "sounds good; proceed," is confirmation. If the response
@@ -361,6 +368,7 @@ Before handing off, verify that:
 - every current question selected exactly one unknown or requested one approval,
   was self-contained, and was selected for expected decision value
 - every guess was falsifiable and did not present inference as user evidence
+- each delegated decision stayed within its recorded authority
 - every material unknown was resolved, accepted explicitly, or recorded as a
   blocker with its impact
 - the final restate matched the selected path and requested direct confirmation

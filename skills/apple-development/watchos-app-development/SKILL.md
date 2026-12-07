@@ -2,8 +2,8 @@
 name: watchos-app-development
 description: Design, develop, review, test, and maintain watchOS applications using current Apple APIs and Human Interface Guidelines. Use for Apple Watch SwiftUI interfaces, complications and Smart Stack widgets, background execution, independent operation, phone connectivity, and watch-specific integrations. Not for an iOS-only change with no Apple Watch behavior.
 metadata:
-  version: "1.0.0"
-  last-verified: "2026-11-14T19:50:55Z"
+  version: "1.0.1"
+  last-verified: "2026-12-07T20:18:16Z"
 ---
 
 # watchOS App Development

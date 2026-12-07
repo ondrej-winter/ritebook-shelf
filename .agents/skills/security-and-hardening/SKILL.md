@@ -2,8 +2,8 @@
 name: security-and-hardening
 description: Hardens software against vulnerabilities. Use when handling untrusted input, authentication, authorization, sensitive data, dependencies, or external integrations.
 metadata:
-  version: "1.2.1"
-  last-verified: "2026-11-14T18:46:16+00:00"
+  version: "1.3.0"
+  last-verified: "2026-12-07T20:17:06Z"
 ---
 
 # Security and Hardening
@@ -31,10 +31,13 @@ security checks as evidence that the system is hardened.
 
 1. Identify trust boundaries, protected assets, actors, and sensitive data touched
    by the change.
-2. Apply the relevant boundary, identity, data, dependency, and configuration
-   controls before or while implementing the change.
-3. Add or update tests for rejected input, denied access, expired credentials,
-   abuse controls, and sensitive-data redaction where relevant.
+2. For an automatable change to policy or rejection behavior, run a focused
+   test on an isolated fixture before changing the control. Check that it fails
+   on the intended denial, state-preservation or redaction assertion. For
+   controls that require operational evidence, identify the applicable check.
+3. Implement the control and rerun the focused test. Verify the allowed path
+   and that rejection leaves protected state unchanged where the contract
+   promises it. Cover relevant expired credentials, abuse limits and redaction.
 4. Run the applicable dependency, secret, static-analysis, lint, test, and build
    checks before handoff.
 5. Document any accepted risk with an owner, mitigation, and review date.
@@ -303,7 +306,8 @@ After implementing security-relevant code:
 
 - Run the project's configured dependency, secret, static-analysis, lint, test,
   and build checks that apply to the change.
-- Add or update tests for validation failures, authorization denials, abuse controls, and sensitive-data redaction.
+- Report the before-and-after evidence for testable changes to rejection,
+  authorization or redaction behavior.
 - Manually inspect configuration and staged changes for secrets or insecure defaults.
 - Document any deferred vulnerability or accepted risk with an owner and review date.
 - Confirm final handoff notes include which security checks passed, failed, or were skipped.

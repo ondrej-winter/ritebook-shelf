@@ -2,8 +2,8 @@
 name: write-adr
 description: Create an Architecture Decision Record with the next sequential number, a clear title, and documented consequences when asked to record an architectural decision.
 metadata:
-  version: "1.2.3"
-  last-verified: "2026-11-13T17:49:08+00:00"
+  version: "1.3.0"
+  last-verified: "2026-12-07T20:17:06Z"
 ---
 
 # Write an Architecture Decision Record (ADR)
@@ -36,6 +36,14 @@ obvious.
 
 ### 2. Determine the next ADR number
 
+If other writers can add ADRs, serialize number allocation, creation and index
+updates using the project's shared lock, integration queue or one designated
+writer. Coordinate across worktrees and branches that share the numbering
+sequence. Allocate the number against the latest ADR set inside that boundary.
+A lock on one slugged filename cannot reserve the shared numeric prefix.
+Until coordination is available, prepare the decision text and defer numbering
+and index changes.
+
 Inspect Markdown files in the ADR directory, identify the existing numeric prefix
 width and file-name separator, find the highest prefix, then increment it by one
 while preserving that convention.
@@ -58,11 +66,11 @@ Example:
 Derive the slug from the ADR title by converting it to kebab-case. Remove filler
 words only when doing so keeps the title recognizable.
 
-Before writing, confirm that the selected number and path do not already exist.
-Recheck all filenames using that number, including different slugs, immediately
-before creation. If another writer claimed it, recompute the number and repair
-planned links; never overwrite an existing ADR. After a partial failure, inspect
-the ADR and index before retrying so the same decision is not recorded twice.
+Check the prefix against all filenames, including different slugs, and create
+the new file without overwriting an existing ADR. Keep any shared writer
+coordination through the predecessor and index updates below. On retry, inspect
+the decision, related records and index first. Reconcile a partially written
+decision under its allocated number.
 
 ### 4. Fill in the ADR template
 
@@ -118,6 +126,13 @@ Choose the status that matches the user's intent:
 If the user does not specify a status, default to `Proposed`. Use `Accepted`
 only when the user clearly indicates that the decision is already in effect.
 
+When recording a replacement, name and link the predecessor. While the
+replacement is proposed, retain the predecessor's current status. When the
+replacement is accepted and takes effect, update the predecessor's status to
+`Superseded by` with a relative link to the successor. Retain the historical
+decision and its consequences. Use the project's equivalent status names and
+link conventions where present.
+
 ### 6. Update or create the ADR index
 
 If the ADR directory already contains an index file such as `README.md` or
@@ -131,6 +146,8 @@ If the ADR directory already contains an index file such as `README.md` or
 
 - If an index file uses another navigation format, add the entry in that format
   rather than creating a competing table. Preserve hand-authored context.
+- For a replacement, reconcile the successor and predecessor entries with the
+  statuses in their records and update any supersession links the index uses.
 - If no ADR index file exists, create one such as `README.md` with a header
   like:
 
@@ -146,10 +163,11 @@ If the ADR directory already contains an index file such as `README.md` or
 
 Before finishing, review the ADR and any index update for:
 
-- the expected sequential number and file name
+- a unique sequential number across all slugs, with one matching index entry
 - a clear decision statement
 - consequences that describe meaningful trade-offs
 - valid relative links to related ADRs, issues, or supporting documents
+- agreement between both records and index entries for a replacement
 - consistency with the repository's existing ADR style
 
 In the handoff, report the ADR path, status, and any documentation updates made

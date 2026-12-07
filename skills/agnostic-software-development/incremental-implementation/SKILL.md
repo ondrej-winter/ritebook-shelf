@@ -2,8 +2,8 @@
 name: incremental-implementation
 description: Guide agents to deliver changes incrementally. Use when implementing a feature or change that touches more than one file, when a task feels too large to land in one step, or before writing a large amount of code at once.
 metadata:
-  version: "2.3.2"
-  last-verified: "2026-11-14T19:16:20+00:00"
+  version: "2.4.0"
+  last-verified: "2026-12-07T20:17:06Z"
 ---
 
 # Incremental Implementation
@@ -282,7 +282,11 @@ After each increment, verify:
 - [ ] Any unavailable required execution leaves the increment incomplete; a useful
       proposal is labeled design-only and runtime-unverified, otherwise blocked
 
-**Note:** Run each verification command after a change that could affect it. After a successful run, don't repeat the same command unless the code has changed since — re-running on unchanged code adds no information.
+Run each verification command after a change that could affect its result.
+Reuse a passing deterministic check while its inputs and environment remain
+the same. When the question concerns timing, intermittent failure or measurement
+spread, take bounded samples of the same revision. Record the workload, stopping
+condition, sample count and observed distribution or failure frequency.
 
 ## Common rationalizations
 
@@ -301,9 +305,8 @@ After each increment, verify:
   shouldn't be user-visible. Add the flag now.
 - "This refactor is small enough to include." Refactors mixed with features make
   both harder to review and debug. Separate them.
-- "Let me run the build command again just to be sure." After a successful run,
-  repeating the same command adds nothing unless the code has changed since. Run
-  it again after subsequent edits, not as reassurance.
+- "Let me run the build command again just to be sure." Identify what new
+  evidence another run would provide.
 
 ## Red flags
 
@@ -319,7 +322,7 @@ After each increment, verify:
 - Building abstractions before the third use case demands it
 - Touching files outside the task scope "while I'm here"
 - Creating new utility files for one-time operations
-- Running the same build/test command twice in a row without any intervening code change
+- Repeating a passing check without a changed input or a sampling question
 
 ## Verification
 

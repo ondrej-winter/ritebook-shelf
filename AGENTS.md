@@ -5,9 +5,9 @@
 This repository publishes a Ritebook catalog of reusable Agent Skills.
 
 - `skills/` is the canonical authored skill source.
-- `.agents/skills/` is the installed mirror selected by `ritebook.toml`. Edit the
-  canonical source first and synchronize the installed copy; do not maintain the
-  two trees independently.
+- `.agents/skills/` holds the mirrors selected by `ritebook.toml` and the
+  checkout-managed iOS and macOS copies described in `README.md`. Edit the
+  canonical source first and synchronize each existing copy.
 - `ritebook-index.json` is generated catalog state. Regenerate it through the
   repository's Ritebook workflow instead of editing it by hand.
 - `ritebook.lock` records installed provenance. Change it only through an

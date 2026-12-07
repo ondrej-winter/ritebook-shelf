@@ -70,9 +70,10 @@ symbols for actionable crash reports, and avoid collecting sensitive payloads.
   review access as applicable. Uploading, inviting testers, submitting, and
   releasing remain separate actions within the user's authorization.
 - After release, use crash reports, feedback, and measured regressions to choose
-  maintenance work. Report reproducible platform issues through
-  [Feedback Assistant](https://developer.apple.com/feedback-assistant/) with OS/build
-  versions, reproduction steps, and sanitized diagnostics.
+  maintenance work. For a reproducible platform issue, prepare a local report
+  with OS/build versions, reproduction steps, and sanitized diagnostics.
+  Send it through [Feedback Assistant](https://developer.apple.com/feedback-assistant/)
+  when the user's authorization covers submission and the included diagnostics.
 
 At handoff, distinguish source-backed expectations from observed build, test,
 simulator, and device results. Name unavailable checks and remaining risks without

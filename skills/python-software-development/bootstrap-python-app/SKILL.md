@@ -2,8 +2,8 @@
 name: bootstrap-python-app
 description: Initialize a new Python project with a hexagonal vertical-slice architecture layout, core tooling, quality checks, and GitHub Actions CI/CD when starting a Python application from scratch.
 metadata:
-  version: "2.1.1"
-  last-verified: "2026-11-14T19:19:22+00:00"
+  version: "3.0.0"
+  last-verified: "2026-12-07T20:19:45Z"
 ---
 
 # Bootstrap a Python Hexagonal Vertical-Slice Application
@@ -32,10 +32,15 @@ job. Fresh scaffolds run quality checks without publishing.
   mirroring this scaffold's strict default; lower it only with an explicit
   bootstrap-stage decision.
 
-Use a valid Python package identifier for `<app_name>` because the template uses
-it as both the distribution name and import package. If the published package
-name should contain hyphens, add a separate distribution-name decision before
-rendering the templates.
+The single `<app_name>` must work as a Python import, project directory,
+console command, and distribution name. Require a non-keyword ASCII identifier
+matching `[A-Za-z](?:[A-Za-z0-9_]*[A-Za-z0-9])?` in full. For example,
+`orders_api` works and uv normalizes the distribution to `orders-api`.
+Names such as `_orders`, `orders_`, and `résumé` fail the shared-name contract.
+If the user needs distinct distribution and import names, settle both first,
+pass the distribution name to `uv init --name`, and use the import name for
+Python paths and the actual distribution name for metadata lookups.
+See the [Python distribution name specification](https://packaging.python.org/en/latest/specifications/name-normalization/).
 
 Validate the complete input set before creating files: the package name must be
 a Python identifier and not a keyword, the Python and Ruff target versions must
@@ -202,7 +207,12 @@ for it; do not lower the threshold or exclude application code to keep passing.
 
 Create or update `pyproject.toml` from [pyproject.toml.template](assets/pyproject.toml.template).
 Replace `<app_name>`, `<python_version>`, `<python_version_nodot>`,
-`<repository_url>`, and `<coverage_fail_under>`. Keep the values `uv init`
+`<repository_url>`, and `<coverage_fail_under>`. Render
+`<release_branch_match_toml>` as the complete TOML string literal produced by
+`json.dumps("^" + re.escape(default_branch) + "$", ensure_ascii=False)`.
+For `stable`, this produces `match = "^stable$"`. Check that the release
+group accepts the exact CI branch and rejects a similarly named branch.
+Keep the values `uv init`
 already set for `name`, `version`, and `requires-python` unless the user asked
 for something else.
 
@@ -281,6 +291,14 @@ tracked dotenv files remain the responsibility of the project's maintainers.
 
 Create `.github/workflows/ci-cd.yaml` from [ci-cd.yaml.template](assets/ci-cd.yaml.template).
 Replace `<app_name>`, `<python_version>`, and `<default_branch>`.
+Create `scripts/smoke-wheel.sh` from [smoke-wheel.sh.template](assets/smoke-wheel.sh.template)
+with the actual console and module names. Invoke it with `sh` on POSIX hosts
+(including the CI runner). On other hosts use the same clean-wheel checks
+through their supported shell or environment.
+Keep exactly one candidate wheel in `dist/`. For a repeat local build, move
+older artifacts to a separate directory before testing. The helper validates
+the wheel's declared runtime requirements and installs it into an empty
+environment using the lock as dependency constraints.
 
 The workflow mirrors the local quality gate and release behavior:
 
@@ -288,20 +306,26 @@ The workflow mirrors the local quality gate and release behavior:
 - installs dependencies with `uv sync --frozen --all-groups`
 - checks Ruff formatting, Ruff linting, `ty`, import-linter, and pytest
 - builds distribution packages with `uv build`
-- smoke-tests the local console package with `uvx --from . <app_name> --help`
-  and `uvx --from . <app_name> --version`
+- installs the actual built wheel into a temporary environment and checks
+  offline help, version, and streams through the executable and nested module
 - uploads `dist/` as a CI artifact
 - creates a semantic patch release on non-bot pushes to `<default_branch>` after
   quality succeeds, only when repository variable `ENABLE_PYPI_RELEASE` is `true`
 - updates `pyproject.toml` and `uv.lock`, commits `chore(release): v{version}`,
-  creates a `v{version}` tag, and builds distribution artifacts through
-  `python-semantic-release`
+  and builds the versioned distribution through `python-semantic-release`.
+  The release build command checks the final wheel before the release is tagged.
+  The PyPI step publishes from that same directory without rebuilding
 - publishes to PyPI through trusted publishing using the GitHub environment named
   `pypi`
 
 Before relying on the release job, configure the repository and PyPI project:
 
 - the GitHub default branch matches `<default_branch>`
+- the release tag baseline matches the project's release history. With no
+  prior version tag, Semantic Release 10 starts a forced patch at `0.0.1`,
+  below the scaffold's initial `0.1.0`. Establish the intended initial version
+  and tag through the project's approved first-release procedure before enabling
+  recurring patches. The job previews the patch and stops on a non-increasing version
 - the GitHub `pypi` environment exists and has any required approvals
 - the PyPI project trusts the GitHub repository, workflow file, environment
   `pypi`, and branch
@@ -323,9 +347,11 @@ not update instructions. Quality checkout does not persist its token for project
 tests/build hooks. Apply [GitHub secure-use guidance](https://docs.github.com/en/actions/reference/security/secure-use)
 when adapting permissions, caches, events and privileged release execution.
 
-Migration from the previous scaffold: existing automatic publishers must add the
-repository opt-in after reviewing their release policy; this is an intentional
-safe-default change. Local quality commands and the CLI contract are unchanged.
+When updating an existing scaffold, migrate the template renderer, release
+branch group, wheel helper, and workflow together. A 2.x renderer must derive
+the new TOML literal from its existing release branch input. Review the release
+tag baseline and opt-in before enabling automatic patch publication.
+See [Semantic Release configuration](https://python-semantic-release.readthedocs.io/en/stable/configuration/configuration.html#branches).
 
 ### 8. Verify the setup
 
@@ -336,8 +362,7 @@ uv run ty check src tests
 uv run lint-imports
 uv run pytest
 uv build
-uvx --from . <app_name> --help
-uvx --from . <app_name> --version
+sh scripts/smoke-wheel.sh dist/*.whl
 uv run python -m <app_name>.adapters.inbound.cli --version
 ```
 
@@ -390,7 +415,7 @@ pre-commit, and CI.
 ## CI/CD conventions
 
 - The GitHub Actions quality job must be reproducible locally with the same
-  `uv run ...`, `uv build`, and `uvx --from .` commands.
+  `uv run ...`, `uv build`, and wheel smoke check.
 - Release automation must run only after the quality job passes.
 - Semantic patch releases use `python-semantic-release` with `--patch` for every
   non-bot push to the release branch. Do not rely on Conventional Commit parsing
@@ -399,6 +424,8 @@ pre-commit, and CI.
   release commit contains both `pyproject.toml` and `uv.lock` updates.
 - The release job publishes to PyPI with OIDC trusted publishing, not committed
   tokens or long-lived API keys.
+- The release command pushes the version commit and tag. Its `--no-vcs-release`
+  flag keeps GitHub Release creation and asset uploads outside this PyPI workflow.
 - Keep CI permissions least-privilege: read-only contents for quality, write
   contents and `id-token: write` only for the release job.
 - Treat a failed release as a deployment failure: inspect logs, fix the root
@@ -408,8 +435,8 @@ pre-commit, and CI.
 
 - The project uses a `src/<app_name>/` package layout and mirrored `tests/` tree.
 - Tooling is installed through `uv sync --group dev`.
-- Ruff formatting, Ruff linting, `ty`, import-linter, pytest, build, and console
-  smoke checks pass through `uv run`, `uv build`, or `uvx --from .`.
+- Ruff formatting, Ruff linting, `ty`, import-linter, pytest, build, and
+  both launchers pass against the installed wheel.
 - `.pre-commit-config.yaml`, `Makefile`, `.gitignore`, `.python-version`, and
   `uv.lock` are present and aligned with the generated `pyproject.toml`.
 - README setup, quality gate, CI/CD, release, and architecture notes match the

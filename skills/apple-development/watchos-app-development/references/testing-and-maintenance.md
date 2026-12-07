@@ -78,9 +78,10 @@ data or credentials.
   impact. Creating code or a review does not itself authorize uploading a build.
 - After OS/SDK or dependency changes, rerun affected flows and revisit custom
   appearance, deprecated APIs, background behavior, and widget migrations.
-  Report reproducible platform issues through
-  [Feedback Assistant](https://developer.apple.com/bug-reporting/), with relevant
-  diagnostics and reproduction steps.
+  For a reproducible platform issue, prepare local reproduction steps and
+  sanitized diagnostics. Send the report through
+  [Feedback Assistant](https://developer.apple.com/bug-reporting/) when the
+  user's authorization covers submission and the included diagnostics.
 
 Handoff should separate documented behavior, automated evidence, simulator
 observations, and physical-device evidence, with explicit gaps and follow-up

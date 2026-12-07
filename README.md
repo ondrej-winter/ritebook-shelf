@@ -16,9 +16,11 @@ The repository tracks four related forms of skill state:
 - `skills/` is the canonical authored source. Make skill changes there first.
 - `ritebook-index.json` is generated publisher state. Regenerate it with Ritebook,
   review it, and commit it; do not edit it by hand.
-- `.agents/skills/` is the checked-in installed mirror selected by
-  `ritebook.toml`. Keep it byte-identical to the configured canonical skills and
-  do not maintain it as an independent source.
+- `.agents/skills/` contains the checked-in mirrors selected by `ritebook.toml`
+  and two checkout-managed copies, `ios-app-development` and
+  `macos-app-development`. Maintain all of them from `skills/`. A requirements
+  install selects the agnostic and writing collections. Consumers can select
+  Apple skills explicitly, including the catalogued watchOS skill.
 - `ritebook.lock` is generated consumer provenance. It records the exact Git
   revision and index digest used to install `.agents/skills/`; regenerate it only
   through `skills sync`.
@@ -29,11 +31,15 @@ Run the read-only local consistency gate with:
 make check-ritebook-state
 ```
 
-The gate uses Ritebook 0.1.48 by default. It regenerates an index in a temporary
-directory, compares it with the checked-in index while ignoring only
-`generated_at`, expands every requirement in `ritebook.toml`, verifies canonical
-and installed directory contents, and checks the lock against its exact Git
-revision and index digest. It does not rewrite tracked repository files.
+The gate uses Ritebook 0.1.63 and Git history available in the checkout. It
+builds the index in a temporary directory, compares all fields except
+`generated_at`, expands the requirements, and compares package trees and the
+Cline scaffold. It verifies the lock against the recorded revision, then
+compares the installed trees with the recorded digests. Each check reports its
+own result. Local skill edits can leave historical verification green while
+the installed-byte check fails until the next publication and sync. For an
+existing environment containing the pinned Ritebook version, set
+`RITEBOOK_PYTHON` to that environment's Python executable.
 
 ## Maintenance workflow
 
@@ -87,6 +93,6 @@ make sync-skills
 make check-ritebook-state
 ```
 
-Ritebook 0.1.48 assigns a new `locked_at` timestamp and rewrites `ritebook.lock`
-on every successful sync. A repeated sync is therefore expected to preserve all
-installed bytes and all other lock fields while changing only `locked_at`.
+Review the schema-v3 lock's source revision, index digest, target coverage, and
+installed-tree digests. The checkout-managed Apple copies remain outside its
+requirements.

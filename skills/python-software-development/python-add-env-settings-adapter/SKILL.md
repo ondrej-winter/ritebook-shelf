@@ -2,8 +2,8 @@
 name: python-add-env-settings-adapter
 description: Add an environment-backed runtime settings adapter to a Python hexagonal vertical-slice app or library, using a configuration slice, application-owned settings DTOs, pydantic-settings adapter validation, and focused tests.
 metadata:
-  version: "1.2.0"
-  last-verified: "2026-11-14T18:49:40+00:00"
+  version: "1.3.0"
+  last-verified: "2026-12-07T20:19:45Z"
 ---
 
 # Add an Environment Settings Adapter
@@ -136,7 +136,6 @@ SettingsConfigDict(
     env_file=".env",
     env_file_encoding="utf-8",
     case_sensitive=False,
-    populate_by_name=True,
     extra="ignore",
     hide_input_in_errors=True,
 )
@@ -147,9 +146,12 @@ Keep `pydantic` and `pydantic-settings` imports inside the adapter package.
 Verify source precedence against the installed dependency version. For this
 template's `load()` path, process environment overrides `.env`, then application
 defaults apply. Blank selected values fail validation rather than falling back.
-Aliases are case-insensitive; `populate_by_name=True` also permits field-name
-inputs. Document this accepted surface and check compatibility before tightening
-it. `.env` lookup and relative output paths use the process working directory;
+Each field declares both the prefixed alias and its field name in an ordered
+`AliasChoices`. The prefixed spelling wins within one source, and either
+spelling in the process environment wins over either spelling in the file.
+Keep name-based population disabled so both sources resolve to the same preferred
+key before merging. Matching is case-insensitive. Document this accepted surface
+before changing it. `.env` lookup and relative output paths use the process working directory;
 converting a string to `Path` does not expand `~` or make it absolute.
 
 Keep secrets out of both adapter-model and DTO representations. Suppressing
@@ -182,12 +184,14 @@ Update the CLI bootstrap, HTTP startup, worker startup, or other composition roo
 to:
 
 1. instantiate `EnvSettingsAdapter`,
-2. call `load()` once at startup,
+2. call `load()` once when starting the service or constructing the selected
+   CLI command that requires configuration,
 3. pass the resulting `AppSettings` into logging setup, service factories, and
    adapters that need runtime configuration.
 
-Keep environment access centralized. Do not scatter `os.getenv()` calls across
-the codebase once this adapter exists.
+Keep environment access centralized. CLI parsing, help, version, and any
+configuration-free command must work without the required secret or dotenv file.
+Exercise those paths in an empty working directory through every supported launcher.
 
 ### 7. Test DTO defaults and adapter behavior
 
@@ -212,7 +216,8 @@ Cover at least:
 - unset optional values use intended defaults,
 - path-like values become `Path`,
 - unrelated environment variables are ignored,
-- environment precedence over `.env`, including blank override rejection,
+- environment precedence over `.env` for like and crossed alias/field spellings
+  in both directions, including blank override rejection,
 - secret exclusion from adapter and DTO representations.
 - sanitized configuration error tracebacks, including unrelated secret-bearing
   `.env` values when a required field is missing.
@@ -274,7 +279,8 @@ Report any unavailable checks and their limits.
 - Runtime defaults are intentional and defined in either the DTO or adapter model
   consistently.
 - Validation errors are translated into an application exception.
-- The composition root loads configuration once and passes the DTO inward.
+- The composition root supplies one settings snapshot to the service or command
+  that needs it.
 - Tests isolate both environment variables and `.env` file lookup.
 - `docs/configuration.md`, `.env.example`, README links, and settings tests stay
   synchronized with every `EnvSettings` field.

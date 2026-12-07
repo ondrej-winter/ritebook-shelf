@@ -16,11 +16,13 @@ settings tests.
 
 - `.env` files are supported for local development.
 - Process environment overrides `.env`, then declared defaults apply. Names are
-  case-insensitive, and field-name inputs are also accepted by this template.
+  case-insensitive. Either supported process spelling overrides either file
+  spelling. Within one source, the prefixed variable takes priority over the field name.
   Unknown keys are ignored; selected blank text or path values are rejected.
 - `.env` is read from the working directory. Relative output paths remain
   relative to that directory; `~` is not expanded automatically.
-- Values are loaded once at startup through the environment settings adapter.
+- The service or selected command loads its settings once when it needs them.
+  CLI help, version, and configuration-free commands work without these values.
   Each explicit `load()` reads a fresh snapshot; existing DTOs do not update.
 - Secret values must not be committed, logged, printed, or included in error
   messages.

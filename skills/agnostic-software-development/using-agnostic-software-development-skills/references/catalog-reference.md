@@ -38,7 +38,10 @@ Implement
     for non-behavioral slices:
       edit -> relevant parser, schema, lint, build, or review check
   minimal testable behavior change -> test-driven-development directly
-  apply specialized architecture, UI, API, security, or performance workflows only when triggered
+  browser UI -> frontend-ui-engineering
+  native UI -> applicable platform skill if available
+  hybrid UI -> verify web and native surfaces separately
+  apply specialized architecture, API, security, or performance workflows only when triggered
 
 Review and ship only as needed
   focused review -> code-review-and-quality
@@ -65,13 +68,13 @@ localize the failure, then use TDD inside the smallest fix slice before review.
 | Build  | source-driven-development    | Verify against official docs before implementing                                                     |
 | Build  | doubt-driven-development     | Adversarial fresh-context review of every non-trivial decision                                       |
 | Build  | context-engineering          | Right context at the right time                                                                      |
-| Build  | frontend-ui-engineering      | Production-quality UI with accessibility                                                             |
+| Build  | frontend-ui-engineering      | Browser-facing UI with accessibility                                                                 |
 | Build  | api-and-interface-design     | Stable interfaces with clear contracts                                                               |
 | Build  | hexagonal-vertical-slices    | Hexagonal architecture with business-owned vertical feature slices                                   |
 | Build  | test-driven-development      | RED-GREEN-REFACTOR execution discipline inside each relevant implementation slice                    |
 | Verify | browser-runtime-verification | Real-browser verification of UI behavior, console output, network activity, and accessibility basics |
 | Verify | run-local-quality-gate       | Discover and run local formatting, linting, static analysis, test, and build checks                  |
-| Verify | debugging-and-error-recovery | Reproduce, localize, fix, and guard                                                                  |
+| Verify | debugging-and-error-recovery | Reproduce and localize, guard automatable regressions before the fix, then verify recovery            |
 | Review | add-observability            | Add useful logs, metrics, traces, profiling, alerts, or dashboards                                   |
 | Review | code-review-and-quality      | Five-axis review with quality gates                                                                  |
 | Review | code-simplification          | Preserve behavior while reducing unnecessary complexity                                              |

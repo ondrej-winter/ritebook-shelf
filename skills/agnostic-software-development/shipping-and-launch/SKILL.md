@@ -2,8 +2,8 @@
 name: shipping-and-launch
 description: Prepare production launches with risk-based readiness checks, staged rollout, monitoring, and an explicit recovery strategy. Use before deploying a feature, migration, or other production change.
 metadata:
-  version: "1.6.7"
-  last-verified: "2026-11-14T19:17:45+00:00"
+  version: "1.6.8"
+  last-verified: "2026-12-07T20:17:06Z"
 ---
 
 # Shipping and Launch
@@ -48,8 +48,9 @@ active failure that needs root-cause repair.
    accessibility verification when those risks apply.
 4. Define the rollout sequence, monitoring thresholds, recovery triggers, and
    recovery path before changing production state.
-5. Deploy incrementally, verify post-launch signals, and hold or execute the
-   recovery plan when thresholds are missed.
+5. At each stage, evaluate the recovery triggers first. With no trigger, hold
+   while a hold condition applies or evidence is insufficient. Advance only
+   when all advance conditions pass.
 6. Record launch evidence, accepted residual risks, cleanup owners, and any
    follow-up work after the release.
 
@@ -106,9 +107,12 @@ release control off, internal exposure, a small canary, increasing cohorts, and
 full rollout. Advance only when representative evidence satisfies the defined
 thresholds, and retain the ability to stop or reduce exposure at every stage.
 
-Execute the recovery plan when a release-specific threshold is missed or a new
-severe failure, data-integrity risk, or security issue appears. For a worked rollout
-sequence and example decision table, see
+Execute recovery as soon as a recovery condition is met, including a severe
+failure or unacceptable data-integrity or security impact regardless of traffic
+volume. With no recovery trigger, advance only when representative observations
+satisfy every advance condition and no hold condition applies. Otherwise hold
+the current exposure and record the missing evidence and next observation point.
+For a worked rollout sequence and example decision table, see
 [launch planning examples](references/launch-planning-examples.md).
 
 ## Monitoring and Observability

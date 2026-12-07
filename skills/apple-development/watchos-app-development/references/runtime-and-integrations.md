@@ -45,9 +45,15 @@ queued transfers.
 | Queued dictionaries                          | `transferUserInfo`; deferred background delivery                        |
 | Larger file payload                          | `transferFile`; deferred background delivery                            |
 
-Delegate callbacks arrive on a background thread; cross into the appropriate
-isolation before changing UI state. Send changes rather than repeatedly sending
-all data. See [WCSession](https://developer.apple.com/documentation/watchconnectivity/wcsession).
+Send a new application context when the represented state changes. Each context
+replaces the entire previous dictionary. Include every field the receiver needs
+to reconstruct that state, even fields unchanged since the last send. For example,
+two edits while the watch is asleep must leave both settings in the latest
+snapshot. Use a queued transfer when every individual change matters. See
+[updateApplicationContext](https://developer.apple.com/documentation/watchconnectivity/wcsession/updateapplicationcontext%28_%3A%29).
+
+Delegate callbacks arrive on a background thread. Cross into the appropriate
+isolation before changing UI state. See [WCSession](https://developer.apple.com/documentation/watchconnectivity/wcsession).
 Keep useful operation when the phone is unreachable or the companion is absent;
 WatchConnectivity cannot be an independent app's primary data source.
 

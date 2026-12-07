@@ -2,8 +2,8 @@
 name: test-driven-development
 description: Drives development with tests. Use when implementing behavior, fixing bugs, changing existing functionality, or proving that a change works and is guarded against regression.
 metadata:
-  version: "1.4.2"
-  last-verified: "2026-11-14T19:18:14+00:00"
+  version: "1.4.3"
+  last-verified: "2026-12-07T20:17:06Z"
 ---
 
 # Test-Driven Development
@@ -147,11 +147,21 @@ that cannot be proven at a smaller boundary.
 Assert observable outcomes rather than private method calls, query fragments, or
 incidental internal structure.
 
-```python
-def test_tasks_are_sorted_newest_first():
-    tasks = list_tasks(sort_by="created_at", sort_order="desc")
+For example, seed an empty task-store fixture in an order that differs from
+the requested order, then check every returned record:
 
-    assert tasks[0].created_at >= tasks[1].created_at
+```python
+from datetime import datetime, timezone
+
+
+def test_tasks_are_sorted_newest_first(task_store):
+    for day in (3, 1, 2):
+        created_at = datetime(2025, 1, day, tzinfo=timezone.utc)
+        task_store.create(title=f"Task {day}", created_at=created_at)
+
+    tasks = task_store.list_tasks(sort_by="created_at", sort_order="desc")
+
+    assert [task.title for task in tasks] == ["Task 3", "Task 2", "Task 1"]
 ```
 
 ### Keep tests descriptive
@@ -219,7 +229,7 @@ For additional testing patterns and anti-patterns, see
 | "This is too simple to test."              | Simple behavior becomes complex later; the test records the contract.                    |
 | "I tested it manually."                    | Manual testing does not persist as a regression guard.                                   |
 | "The code is self-explanatory."            | Tests document expected behavior, not just current implementation.                       |
-| "I'll run the same test again to be sure." | Rerunning unchanged passing tests adds no confidence unless code or environment changed. |
+| "I'll run the same test again to be sure." | Reuse a passing deterministic check. Bounded repeated runs can measure timing variation or intermittent failures. |
 
 ## Red flags
 
