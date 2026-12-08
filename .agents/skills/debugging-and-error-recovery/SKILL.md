@@ -2,8 +2,8 @@
 name: debugging-and-error-recovery
 description: Diagnose failures systematically by preserving evidence, reproducing the issue, localizing and reducing the cause, fixing the root problem, adding a guard, and verifying recovery. Use when tests, builds, runtime behavior, or recovery attempts fail or behave unexpectedly.
 metadata:
-  version: "1.4.1"
-  last-verified: "2026-12-07T20:32:14Z"
+  version: "1.5.0"
+  last-verified: "2026-12-08T19:45:52Z"
 ---
 
 # Debugging and Error Recovery
@@ -34,6 +34,11 @@ Use this skill when:
 - something worked before and no longer works
 - a fix attempt creates new failures
 - a flaky or intermittent issue needs triage
+
+For ongoing or suspected production impact, route the incident response to
+`production-incident-response` when available, or use the service's incident
+procedure. Coordinate diagnosis with the response owner while mitigation proceeds.
+The cause and recurrence guard can remain open after user-visible service recovers.
 
 Use `add-observability` when the main task is adding durable visibility rather
 than fixing an active failure. Use `performance-optimization` when the reproduced

@@ -2,8 +2,8 @@
 name: using-agnostic-software-development-skills
 description: Discover and invoke technology-agnostic software development skills. Use when starting general engineering work or deciding which reusable workflow skill applies to a task.
 metadata:
-  version: "2.6.1"
-  last-verified: "2026-12-07T20:32:34Z"
+  version: "2.7.0"
+  last-verified: "2026-12-08T19:45:52Z"
 ---
 
 # Using Agnostic Software Development Skills
@@ -39,9 +39,15 @@ Use this routing guide:
 
 ```
 Task arrives
+- Active production outage or suspected user impact requiring triage or mitigation: production-incident-response
 - User does not know what they want yet: interview-me
 - Have a rough concept and need variants: idea-refine
 - Requirements are incomplete, conflicting, scattered, or need durable agreement: spec-driven-development
+- Choosing between viable system designs: system-design
+- Designing stored records, relationships, or integrity rules: persistent-data-modeling
+- Deciding which failures a test suite must catch or what its existing assertions miss: risk-based-test-strategy
+- Designing or implementing security controls, or reviewing a trust boundary: security-and-hardening
+- Investigating a reported slowdown or meeting a performance target: performance-optimization
 - Precise fix or small edit with clear acceptance criteria: work directly from the request
 - Have settled requirements and need tasks: planning-and-task-breakdown
   - Need plan review before coding: review-implementation-plan
@@ -59,7 +65,7 @@ Task arrives
 - Need browser runtime evidence: browser-runtime-verification
 - Need full local quality checks: run-local-quality-gate
 - Adding logs, metrics, traces, profiling, or dashboards: add-observability
-- Something broke: debugging-and-error-recovery
+- Reproducing a failure, finding its cause, or preventing recurrence: debugging-and-error-recovery
 - Reviewing code: code-review-and-quality
   - Too complex: code-simplification
   - Security concerns: security-and-hardening

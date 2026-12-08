@@ -23,8 +23,13 @@ Define only when requirements need durable agreement
   incomplete, conflicting, or scattered requirements -> spec-driven-development
   precise fix or small edit with clear acceptance criteria -> continue from request
 
-Plan when the work benefits from decomposition
-  planning-and-task-breakdown -> optional review-implementation-plan
+Design when a choice remains open
+  open structural choice -> system-design
+  stored identities, relationships or integrity rules -> persistent-data-modeling
+
+Plan according to the requested deliverable
+  prioritize test coverage across critical workflows -> risk-based-test-strategy
+  break settled requirements into tasks -> planning-and-task-breakdown -> optional review-implementation-plan
 
 Prepare according to the task's evidence needs
   missing context -> context-engineering
@@ -41,7 +46,13 @@ Implement
   browser UI -> frontend-ui-engineering
   native UI -> applicable platform skill if available
   hybrid UI -> verify web and native surfaces separately
-  apply specialized architecture, API, security, or performance workflows only when triggered
+  apply specialized architecture or API workflows when their triggers are present
+  design, implement or review security controls -> security-and-hardening
+
+Investigate or operate when needed
+  reported slowdown or performance target -> performance-optimization
+  active outage or suspected user impact -> production-incident-response
+  reproduce a failure or investigate recurrence -> debugging-and-error-recovery
 
 Review and ship only as needed
   focused review -> code-review-and-quality
@@ -62,6 +73,9 @@ localize the failure, then use TDD inside the smallest fix slice before review.
 | Define | interview-me                 | Surface what the user actually wants before any plan, spec, or code exists                           |
 | Define | idea-refine                  | Refine ideas through structured divergent and convergent thinking                                    |
 | Define | spec-driven-development      | Durable requirements and acceptance criteria when the task needs a specification                      |
+| Design | system-design                | Compare viable system structures against workload, failures, and operating constraints               |
+| Design | persistent-data-modeling     | Define stored identities, relationships, write guarantees, and evidence of integrity                 |
+| Plan   | risk-based-test-strategy     | Map critical outcomes to test evidence and prioritize checks for consequential gaps                  |
 | Plan   | planning-and-task-breakdown  | Decompose into small, verifiable tasks                                                               |
 | Plan   | review-implementation-plan   | Review a plan for gaps, risks, sequencing, dependencies, and validation readiness                    |
 | Build  | incremental-implementation   | Thin verifiable slices, with TDD inside behavior changes that automated tests can verify                           |
@@ -78,8 +92,8 @@ localize the failure, then use TDD inside the smallest fix slice before review.
 | Review | add-observability            | Add useful logs, metrics, traces, profiling, alerts, or dashboards                                   |
 | Review | code-review-and-quality      | Five-axis review with quality gates                                                                  |
 | Review | code-simplification          | Preserve behavior while reducing unnecessary complexity                                              |
-| Review | security-and-hardening       | OWASP prevention, input validation, least privilege                                                  |
-| Review | performance-optimization     | Measure first, optimize only what matters                                                            |
+| Harden | security-and-hardening       | Design, implement, and review controls at trust boundaries                                           |
+| Tune   | performance-optimization     | Investigate slow behavior and verify improvements against a measured baseline                        |
 | Ship   | git-workflow-and-versioning  | Atomic commits, clean history                                                                        |
 | Ship   | conventional-commits         | Conventional Commits message syntax, semantics, and breaking-change notation                         |
 | Ship   | ci-cd-and-automation         | Automated quality gates on every change                                                              |
@@ -88,5 +102,6 @@ localize the failure, then use TDD inside the smallest fix slice before review.
 | Ship   | update-project-docs          | Keep project-facing documentation aligned with behavior, configuration, or workflow changes          |
 | Ship   | write-adr                    | Record durable architectural decisions with context and consequences                                 |
 | Ship   | shipping-and-launch          | Pre-launch readiness, monitoring, and an explicit recovery strategy                                  |
+| Operate | production-incident-response | Coordinate mitigation and verify restoration for the affected users                                 |
 | Skill  | author-agent-skill           | Create, update, or review Agent Skill directories and SKILL.md files                                 |
 | Config | author-agents-config         | Create, audit, update, or synchronize repository agent instructions and client adapters              |

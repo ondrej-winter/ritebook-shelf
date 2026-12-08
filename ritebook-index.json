@@ -3,7 +3,7 @@
   "index": {
     "name": "ondrej-winter-ritebook-shelf"
   },
-  "generated_at": "2026-12-07T20:36:50.355166Z",
+  "generated_at": "2026-12-08T19:47:16.333406Z",
   "skills_root": "skills",
   "skills": [
     {
@@ -133,16 +133,34 @@
       "description": "Optimizes software performance using measurement-driven diagnosis, targeted fixes, and regression guards. Use when performance requirements exist, users or monitoring report slow behavior, a regression is suspected, or profiling reveals bottlenecks that need fixing."
     },
     {
+      "name": "persistent-data-modeling",
+      "path": "agnostic-software-development/persistent-data-modeling",
+      "skill_file": "agnostic-software-development/persistent-data-modeling/SKILL.md",
+      "description": "Design or review how an application stores durable records. Use when defining record identity, relationships, constraints, ownership, or the behavior of concurrent writes and deletions in a database, document store, or file."
+    },
+    {
       "name": "planning-and-task-breakdown",
       "path": "agnostic-software-development/planning-and-task-breakdown",
       "skill_file": "agnostic-software-development/planning-and-task-breakdown/SKILL.md",
       "description": "Create or revise an implementation plan from clear requirements, with ordered tasks, acceptance criteria, dependencies, verification, and progress tracking. Use when scope needs decomposition, sequencing is uncertain, or work must be coordinated across agents or sessions."
     },
     {
+      "name": "production-incident-response",
+      "path": "agnostic-software-development/production-incident-response",
+      "skill_file": "agnostic-software-development/production-incident-response/SKILL.md",
+      "description": "Coordinate the response to an outage or ongoing degradation in a live service. Use when users or their data are affected, an alert needs incident triage, or responders need to mitigate impact and verify restoration."
+    },
+    {
       "name": "review-implementation-plan",
       "path": "agnostic-software-development/review-implementation-plan",
       "skill_file": "agnostic-software-development/review-implementation-plan/SKILL.md",
       "description": "Review and update an existing implementation plan for completeness, ambiguity, sequencing, risks, dependencies, validation, readiness labeling, and handoff before coding."
+    },
+    {
+      "name": "risk-based-test-strategy",
+      "path": "agnostic-software-development/risk-based-test-strategy",
+      "skill_file": "agnostic-software-development/risk-based-test-strategy/SKILL.md",
+      "description": "Design or audit a test suite around the failures that matter to users and operators. Use when deciding what to test across a feature, release, or system, finding consequential gaps in existing coverage, or prioritizing checks under a time or runtime budget."
     },
     {
       "name": "run-local-quality-gate",
@@ -173,6 +191,12 @@
       "path": "agnostic-software-development/spec-driven-development",
       "skill_file": "agnostic-software-development/spec-driven-development/SKILL.md",
       "description": "Create, review, or revise a canonical specification with observable requirements, scope boundaries, acceptance checks, and explicit unresolved decisions. Use when requirements are incomplete, conflicting, spread across sources, or need a durable agreement before planning or changing implementation."
+    },
+    {
+      "name": "system-design",
+      "path": "agnostic-software-development/system-design",
+      "skill_file": "agnostic-software-development/system-design/SKILL.md",
+      "description": "Compare software architecture options and recommend a system design when component boundaries, data ownership, deployment topology, or coordination are still open. Use the project's workload, failure scenarios, and operating constraints to explain the trade-offs."
     },
     {
       "name": "test-driven-development",
