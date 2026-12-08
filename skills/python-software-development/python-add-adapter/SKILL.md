@@ -2,8 +2,8 @@
 name: python-add-adapter
 description: Add an inbound or outbound adapter to the owning vertical slice in a Python hexagonal project while keeping business logic in the application layer.
 metadata:
-  version: "1.2.2"
-  last-verified: "2026-11-14T19:19:36+00:00"
+  version: "1.2.3"
+  last-verified: "2026-12-08T19:51:14Z"
 ---
 
 # Add an Adapter
@@ -175,5 +175,3 @@ prove the application denies access. Use isolated test services for effects.
   yet.
 - Use `python-add-env-settings-adapter` for the dedicated environment settings
   adapter workflow.
-- Use `add-hexagonal-feature` when the change is a complete feature slice that
-  spans domain, application, adapters, and tests.

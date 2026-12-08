@@ -2,8 +2,8 @@
 name: python-build-extensible-cli
 description: Build or refactor an extensible product CLI for a Python hexagonal vertical-slice project, with a feature-neutral shell, feature-owned command contributions, bootstrap-owned composition, stable exit semantics, and tests. Use when multiple feature slices need to contribute commands without leaking parser or process concerns into application or domain code.
 metadata:
-  version: "1.3.0"
-  last-verified: "2026-12-07T20:19:45Z"
+  version: "1.4.0"
+  last-verified: "2026-12-08T19:51:14Z"
 ---
 
 # Build an Extensible Python CLI
@@ -87,8 +87,9 @@ Before editing, inspect:
 - logging, configuration, and stream-handling conventions
 - architecture enforcement such as import-linter or boundary tests
 
-If an application inbound port does not exist for the use case, define it first
-with `python-add-port` or implement the whole slice with `add-hexagonal-feature`.
+Reuse the use case's existing callable boundary. If the command needs a new
+application port, define it with `python-add-port` and wire its implementation
+into the command through the composition root.
 
 ### 3. Decide where the extension contract belongs
 

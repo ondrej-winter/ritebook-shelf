@@ -2,8 +2,8 @@
 name: python-add-port
 description: Add a technology-agnostic inbound or outbound application port interface to the owning vertical slice in a Python hexagonal project for a new use case or dependency.
 metadata:
-  version: "1.2.0"
-  last-verified: "2026-11-14T18:50:08+00:00"
+  version: "1.2.1"
+  last-verified: "2026-12-08T19:51:14Z"
 ---
 
 # Add a Port
@@ -199,10 +199,6 @@ When adding a new port, check whether the same change needs:
 
 If a required adapter does not exist yet, use `python-add-adapter` for that
 follow-up work instead of embedding adapter logic into the port.
-
-If the overall change is a complete end-to-end use case spanning domain,
-application service, and tests, use `add-hexagonal-feature` as the primary
-feature workflow and use this skill only for the port-definition part.
 
 ## Validation and handoff
 

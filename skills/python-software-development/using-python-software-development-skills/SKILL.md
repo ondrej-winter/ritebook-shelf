@@ -2,8 +2,8 @@
 name: using-python-software-development-skills
 description: Discover and invoke Python software development skills. Use when starting Python work or deciding which Python-specific implementation, validation, testing, or documentation skill applies.
 metadata:
-  version: "3.0.2"
-  last-verified: "2026-12-07T20:33:39Z"
+  version: "4.0.0"
+  last-verified: "2026-12-08T19:51:14Z"
 ---
 
 # Using Python Software Development Skills
@@ -39,7 +39,7 @@ Use this Python routing guide:
 ```text
 Python task arrives
 - Starting a new Python application: bootstrap-python-app
-- Adding an end-to-end hexagonal feature: add-hexagonal-feature
+- Adding an end-to-end hexagonal feature: follow the owning slice and verify the wired entry point
 - Adding an application boundary: python-add-port
 - Building or refactoring an extensible multi-feature product CLI: python-build-extensible-cli
 - Adding environment-backed configuration: python-add-env-settings-adapter
@@ -51,8 +51,13 @@ Python task arrives
 
 ## Skill selection notes
 
-- Use `add-hexagonal-feature` when the change spans domain, application,
-  adapters, and tests for one feature slice.
+- For a multi-file feature, use `incremental-implementation` when available.
+  Route an open question about slice ownership or dependency direction to
+  `hexagonal-vertical-slices` when installed. With Python skills alone, use
+  a neighboring slice as a guide. Confirm a focused test fails for the new
+  behavior, then implement the use case in its owning package. Reuse existing
+  boundaries, wire the use case into the entry point, and verify both success
+  and failure through that entry point.
 - Use `python-add-port` before `python-add-adapter` when the application-layer
   boundary does not already exist.
 - Use `python-build-extensible-cli` when a shared product CLI shell needs
