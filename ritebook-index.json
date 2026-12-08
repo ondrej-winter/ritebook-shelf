@@ -3,7 +3,7 @@
   "index": {
     "name": "ondrej-winter-ritebook-shelf"
   },
-  "generated_at": "2026-12-08T19:53:18.131537Z",
+  "generated_at": "2026-12-08T20:00:18.255842Z",
   "skills_root": "skills",
   "skills": [
     {
@@ -265,10 +265,22 @@
       "description": "Add a technology-agnostic inbound or outbound application port interface to the owning vertical slice in a Python hexagonal project for a new use case or dependency."
     },
     {
+      "name": "python-async-concurrency",
+      "path": "python-software-development/python-async-concurrency",
+      "skill_file": "python-software-development/python-async-concurrency/SKILL.md",
+      "description": "Implement or review Python asyncio workflows that run multiple operations concurrently. Use for bounded fan-out, worker queues, ordered or partial results, task ownership, external cancellation, deadlines, and shutdown of async resources."
+    },
+    {
       "name": "python-build-extensible-cli",
       "path": "python-software-development/python-build-extensible-cli",
       "skill_file": "python-software-development/python-build-extensible-cli/SKILL.md",
       "description": "Build or refactor an extensible product CLI for a Python hexagonal vertical-slice project, with a feature-neutral shell, feature-owned command contributions, bootstrap-owned composition, stable exit semantics, and tests. Use when multiple feature slices need to contribute commands without leaking parser or process concerns into application or domain code."
+    },
+    {
+      "name": "python-upgrade-dependencies",
+      "path": "python-software-development/python-upgrade-dependencies",
+      "skill_file": "python-software-development/python-upgrade-dependencies/SKILL.md",
+      "description": "Upgrade dependencies, change a development or deployment interpreter pin, or revise supported Python versions in an existing project. Use for targeted lockfile updates, dependency bound changes, and adding or retiring a runtime. Verify the resolved graph and the behavior affected by the upgrade."
     },
     {
       "name": "split-python-module",
@@ -281,6 +293,12 @@
       "path": "python-software-development/using-python-software-development-skills",
       "skill_file": "python-software-development/using-python-software-development-skills/SKILL.md",
       "description": "Discover and invoke Python software development skills. Use when starting Python work or deciding which Python-specific implementation, validation, testing, or documentation skill applies."
+    },
+    {
+      "name": "verify-python-distribution",
+      "path": "python-software-development/verify-python-distribution",
+      "skill_file": "python-software-development/verify-python-distribution/SKILL.md",
+      "description": "Verify or repair an existing Python package as installed from its wheel or source distribution. Use when an import, entry point, bundled resource, extra, or type contract works in the checkout but fails for consumers, or when reviewing what a release artifact actually ships."
     },
     {
       "name": "write-pytest-tests",
@@ -299,6 +317,30 @@
       "path": "writing-and-editing/condensed-prose-refactor",
       "skill_file": "writing-and-editing/condensed-prose-refactor/SKILL.md",
       "description": "Refactor supplied prose for precision, compression, and force while preserving meaning, uncertainty, and voice. Use when asked to rewrite, condense, sharpen, simplify, make more intelligent, or aphorize existing text."
+    },
+    {
+      "name": "copyedit-and-proofread",
+      "path": "writing-and-editing/copyedit-and-proofread",
+      "skill_file": "writing-and-editing/copyedit-and-proofread/SKILL.md",
+      "description": "Copyedit supplied text, proofread a final draft, or check editorial consistency across named documents and records. Use for light corrections to spelling, grammar, usage, terminology, captions, labels, or cross-references while preserving the author's wording and claims."
+    },
+    {
+      "name": "draft-from-brief",
+      "path": "writing-and-editing/draft-from-brief",
+      "skill_file": "writing-and-editing/draft-from-brief/SKILL.md",
+      "description": "Draft original prose for an intended reader from a brief, notes, or source material. Use when composing a message, memo, explanation, or article and the writer needs to choose the lead, supporting evidence, and structure."
+    },
+    {
+      "name": "structural-editing",
+      "path": "writing-and-editing/structural-editing",
+      "skill_file": "writing-and-editing/structural-editing/SKILL.md",
+      "description": "Assess or revise how a whole document is organized for its intended reader. Use for a developmental edit, a revised outline, or an editorial review of missing context, misplaced evidence, repeated sections, or an argument that is hard to follow."
+    },
+    {
+      "name": "verify-claims-and-citations",
+      "path": "writing-and-editing/verify-claims-and-citations",
+      "skill_file": "writing-and-editing/verify-claims-and-citations/SKILL.md",
+      "description": "Fact-check an existing draft, quotation, or set of claims against its cited evidence or a named reference set. Use when asked whether sources support the wording, attribution, figures, conclusions, or completeness of an account. Return located findings and make corrections when requested."
     }
   ]
 }
