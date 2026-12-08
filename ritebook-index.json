@@ -3,7 +3,7 @@
   "index": {
     "name": "ondrej-winter-ritebook-shelf"
   },
-  "generated_at": "2026-12-08T19:47:16.333406Z",
+  "generated_at": "2026-12-08T19:53:18.131537Z",
   "skills_root": "skills",
   "skills": [
     {
@@ -239,12 +239,6 @@
       "path": "apple-development/watchos-app-development",
       "skill_file": "apple-development/watchos-app-development/SKILL.md",
       "description": "Design, develop, review, test, and maintain watchOS applications using current Apple APIs and Human Interface Guidelines. Use for Apple Watch SwiftUI interfaces, complications and Smart Stack widgets, background execution, independent operation, phone connectivity, and watch-specific integrations. Not for an iOS-only change with no Apple Watch behavior."
-    },
-    {
-      "name": "add-hexagonal-feature",
-      "path": "python-software-development/add-hexagonal-feature",
-      "skill_file": "python-software-development/add-hexagonal-feature/SKILL.md",
-      "description": "Implement a new vertical feature slice or use case in a Python hexagonal project, including domain modeling, ports, application service, adapters when needed, and tests."
     },
     {
       "name": "bootstrap-python-app",
