@@ -52,6 +52,13 @@ two edits while the watch is asleep must leave both settings in the latest
 snapshot. Use a queued transfer when every individual change matters. See
 [updateApplicationContext](https://developer.apple.com/documentation/watchconnectivity/wcsession/updateapplicationcontext%28_%3A%29).
 
+Use property list values throughout application context,
+[queued dictionaries](https://developer.apple.com/documentation/watchconnectivity/wcsession/transferuserinfo%28_%3A%29)
+and [file metadata](https://developer.apple.com/documentation/watchconnectivity/wcsession/transferfile%28_%3Ametadata%3A%29).
+Check nested values as well as top-level keys. A queued transfer can still
+fail. Handle completion errors and distinguish transfer completion from
+confirmation that the other app applied the change.
+
 Move an incoming `WCSessionFile` synchronously to app-owned storage if later
 processing needs it. The system deletes the temporary file when the delegate
 returns. Handle a failed move before reporting receipt as durable. Dispatch

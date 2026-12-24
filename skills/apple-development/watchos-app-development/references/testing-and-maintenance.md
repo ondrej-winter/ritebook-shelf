@@ -8,8 +8,8 @@ applicable rows rather than treating every capability as mandatory.
 
 Run existing repository checks, then test watch-specific integration. Unit-test
 state transitions, persistence, clock-dependent logic, retry behavior, and conflict
-resolution where relevant. Add watch unit/UI targets and ensure the test scheme
-actually runs them. Apple's
+resolution where relevant. Check that the scheme runs the intended watch tests.
+Add missing targets when needed and in scope. For a review, report gaps. Apple's
 [watchOS test setup](https://developer.apple.com/documentation/watchos-apps/setting-up-tests-for-your-watchos-app)
 describes unit and UI testing, but its extension-target screenshots are legacy:
 select the actual app or shared module in a modern project.
@@ -27,8 +27,9 @@ select the actual app or shared module in a modern project.
 | Sessions/sensors      | Start, interruption, expiration, end, save/discard, relaunch recovery, and release of resources                                                                   |
 
 Verify queued dictionary and file delivery on a paired physical watch and
-phone. Simulator lacks these two transfer methods. For a received file, verify
-it remains readable after the delegate returns.
+phone. Simulator lacks these two transfer methods. Check that invalid nested
+payloads and transfer failures leave the change unconfirmed. For a file the
+app needs to keep, verify it remains readable after the delegate returns.
 [Queued dictionary transfers](https://developer.apple.com/documentation/watchconnectivity/wcsession/transferuserinfo%28_%3A%29),
 [file transfers](https://developer.apple.com/documentation/watchconnectivity/wcsession/transferfile%28_%3Ametadata%3A%29).
 

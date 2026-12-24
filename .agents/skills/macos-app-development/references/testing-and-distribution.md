@@ -31,8 +31,9 @@
 - **Direct distribution.** Sign the app and nested code for Developer ID and use
   the appropriate installer identity if shipping a package. Enable Hardened
   Runtime as required, use a secure timestamp, and inspect entitlements in the
-  exported artifact. Notarize the distribution container with Xcode or `notarytool`,
-  review the notary log, and staple the ticket to the supported artifact. For a ZIP,
+  exported artifact. Notarization uploads the software to Apple. When authorized,
+  submit the distribution container with Xcode or `notarytool`, verify acceptance,
+  review the log, and staple the ticket to the supported artifact. For a ZIP,
   staple the contents that support stapling before creating the final ZIP.
   [Packaging Mac software for distribution](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution),
   [Customizing the notarization workflow](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow).

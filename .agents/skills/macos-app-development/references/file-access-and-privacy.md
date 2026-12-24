@@ -12,13 +12,16 @@
   paths. Grant read-only access when sufficient. For a URL delivered by an AppKit
   open or save panel, or by dropping a file on the Dock icon, macOS starts
   security-scoped access. Call `stopAccessingSecurityScopedResource()` when the
-  operation finishes. Follow the specific picker API's contract for other URLs.
-  When a sandboxed app needs to
-  reopen a user-selected file across launches, use the appropriate security-scoped
-  bookmark, resolve it, and hold access for the duration of the operation. Balance
-  each successful `startAccessingSecurityScopedResource()` with
-  `stopAccessingSecurityScopedResource()`. Refresh a stale bookmark after successful
-  resolution when possible. Offer reselection when the source becomes inaccessible.
+  operation finishes.
+- For a security-scoped URL from SwiftUI's
+  [fileImporter](https://developer.apple.com/documentation/swiftui/view/fileimporter%28ispresented%3Aallowedcontenttypes%3Aoncompletion%3A%29),
+  call `startAccessingSecurityScopedResource()` before reading or bookmarking
+  it. Keep access through the last asynchronous read. Balance each successful
+  start with `stopAccessingSecurityScopedResource()` on success, error or
+  cancellation. Offer reselection if access fails.
+- To reopen the file across launches, create and resolve a bookmark with
+  `.withSecurityScope`. Refresh stored data when resolution reports a stale
+  bookmark. Explicitly start and balance access to the resolved URL as above.
   [Accessing files from the macOS App Sandbox](https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox),
   [Resolving bookmark data](https://developer.apple.com/documentation/foundation/url/init%28resolvingbookmarkdata%3Aoptions%3Arelativeto%3Abookmarkdataisstale%3A%29-3ic6f).
 - Use the app's container for application-owned state in a sandboxed app and the

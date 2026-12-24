@@ -72,10 +72,19 @@ Select background execution by the actual job:
 | Deferred intensive maintenance | `BGProcessingTask` |
 | Continue a user-started long-running job | `BGContinuedProcessingTask` where supported |
 
-Use a file as the source for a background upload. After system termination,
-recreate the session with its original identifier and reconcile outstanding
-tasks. A force quit cancels background transfers and requires an explicit app
-relaunch before new transfers can begin. Exercise those recovery paths separately.
+Use a file as the source for a background upload. For a download, check the
+response before accepting the payload. If the file must survive the
+[download callback](https://developer.apple.com/documentation/foundation/urlsessiondownloaddelegate/urlsession%28_%3Adownloadtask%3Adidfinishdownloadingto%3A%29),
+move it into app storage before returning. Pass the saved URL to later work
+and handle a failed move before marking the download complete.
+
+When UIKit delivers background session events, save the completion handler
+for that session. After system termination, reconnect using the original
+identifier and reconcile outstanding tasks. Once the session has
+[delivered its pending events](https://developer.apple.com/documentation/foundation/urlsessiondelegate/urlsessiondidfinishevents%28forbackgroundurlsession%3A%29)
+and the app has handled them, invoke the saved handler once on the main thread.
+A force quit cancels background transfers and requires an explicit app relaunch
+before new transfers can begin. Exercise those recovery paths separately.
 [Background transfers](https://developer.apple.com/documentation/foundation/downloading-files-in-the-background),
 [background session identifiers](https://developer.apple.com/documentation/foundation/urlsessionconfiguration/background%28withidentifier%3A%29).
 

@@ -33,6 +33,10 @@ so parallel execution does not couple tests through mutable global state.
 | Background work | Completion, expiration, user cancellation, unavailable execution, recovery on next foreground launch |
 | Purchases if present | Verified entitlement, pending/canceled purchase, restoration, refund/revocation using StoreKit testing and the appropriate sandbox |
 
+For a retained background download, verify the saved file after the delegate
+returns and after relaunch. Exercise an HTTP error response and a failed move.
+Neither should replace a valid file or appear as a successful download.
+
 Use previews for fast layout iteration, simulator/UI tests for repeatable flows,
 and physical iPhones for affected hardware, biometrics, camera/sensors, real push
 delivery, energy, thermal behavior, and system scheduling. Developer-triggered

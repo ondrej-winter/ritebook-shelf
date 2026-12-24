@@ -122,74 +122,74 @@ dependencies:
     .agents/skills/api-and-interface-design/references/boundary-checklist.md: sha256:9a3fa2b57d56353c9f8bb1e90a4311f972ea11af93219077e056550a5627bb6e
     .agents/skills/author-agent-skill/SKILL.md: sha256:9c27cdeecce584ee56a08e126ebaa9176952bcb263c55f53d0567c187a64e502
     .agents/skills/author-agents-config/README.md: sha256:225cb254dbe138871f000c4b6ba3ec9bdcf890cd776f99b1c938399a9b321f19
-    .agents/skills/author-agents-config/SKILL.md: sha256:323bb1e2fefa3685b5f5e4d56f3d3c6c05b76823791ce723389fde3a7b0b0de5
+    .agents/skills/author-agents-config/SKILL.md: sha256:2265dbfaa25b8e3d5463abae4a44778d89cac38cdb9c95d42c66444daba8cdbe
     .agents/skills/author-agents-config/assets/agents.md.template: sha256:940fdce68c46401b0ea8582398523b81fc1ccb4623a1d0191869c30648279c5c
     .agents/skills/author-agents-config/assets/claude-adapter.md.template: sha256:5be712a8b1acd9da29ae1211071d1165421ae6a1ff0f044de1bfb8bf144f58a5
     .agents/skills/author-agents-config/assets/clinerules/000-readme.md: sha256:08a4ac3e095c5babbc3f56650f38ad6746753013871639e6cf48355bd2d6dc59
     .agents/skills/author-agents-config/assets/clinerules/001-command-execution.md: sha256:9af0c177d5787581d69292e127b9ff7a0ccf78550fc26a008954176b8707609a
     .agents/skills/author-agents-config/assets/clinerules/002-plan-act-modes.md: sha256:4326a72c1e735a5389000686a3e60ba5b0256540c768b6e450e9304e6102df94
     .agents/skills/author-agents-config/assets/scoped-agents.md.template: sha256:f8746c6cfa863b9e6155444dec72e455e70427d0fadf0e24d4e77e1102b2ea52
-    .agents/skills/author-agents-config/references/client-adapters.md: sha256:8a93d5ca6dcb26f4c221dd2b1f9e8f341ebf13d5c526f8672040debab3275f4e
+    .agents/skills/author-agents-config/references/client-adapters.md: sha256:ada54da48f4cf297d9f86e64aec15add31ed2536a7aa4bce44fc84a57b49a9c5
     .agents/skills/author-agents-config/references/ownership.md: sha256:0d5c91b46119de171c82b36b22d623d2c6468454770bf19e4975b7311e169c87
-    .agents/skills/author-agents-config/references/validation.md: sha256:92d3c7004d1693a9027dc47ec3ecfa0c184af0faf1cc9f6b517e4fd1b53631ce
-    .agents/skills/browser-runtime-verification/SKILL.md: sha256:9fd8de1d411bf0ade55e080c948636bc90eaf10f0e2757721c31b445af2d44be
+    .agents/skills/author-agents-config/references/validation.md: sha256:880f661e759628590deb1d798dd7e3a1aeae931de2494dfe1b8e0794d204d9ad
+    .agents/skills/browser-runtime-verification/SKILL.md: sha256:ca437eece13d0c8f958dff47741a859546f411cb4b7236c6bafbceeb7c8b8ecd
     .agents/skills/ci-cd-and-automation/SKILL.md: sha256:82a0a08a0d8fe696899fedacad081ddff698aa45e35a71fabf7a04bf654e5926
     .agents/skills/code-review-and-quality/SKILL.md: sha256:9f47b0b62ad4bfacb9a4e9d74acdea27cdcf4f515896e6ec1c49281be29d68b9
     .agents/skills/code-review-and-quality/references/performance-checklist.md: sha256:02bf208e73c39eb205ef562a7d33b102b294bfcfba2487d7fd710db8787cbc62
     .agents/skills/code-review-and-quality/references/review-template.md: sha256:d783b9f0403d303b0668f76c950107d16b323155950e969bb12f965906baecc7
     .agents/skills/code-review-and-quality/references/security-checklist.md: sha256:c0fc6f0699becd777dac7a4f0533d2b1168083db83e06e6e34db657222089a50
-    .agents/skills/code-simplification/SKILL.md: sha256:1b67e8f87fe153196d0681f5707f6430314be5637f44f7040165424c9bc626b5
+    .agents/skills/code-simplification/SKILL.md: sha256:95f589f3db95d440ca70de0f58266ec1783dfd47510a4040371f150ca41c15bc
     .agents/skills/context-engineering/SKILL.md: sha256:acad24d376726982f041c80302921c122c577b8da935228320b6a6e7418c4f97
     .agents/skills/conventional-commits/SKILL.md: sha256:5e0234dbeccf1aacc7f84bd7fdcfd0e35629bb4b1f746d431a0c5d58a1a74703
-    .agents/skills/debugging-and-error-recovery/SKILL.md: sha256:96d9662cb53a1dbf3f03e7c4afa5f41d699125e1b866f7d5a428c3c9f36ebf8a
-    .agents/skills/deprecation-and-migration/SKILL.md: sha256:e572ecaba4cff3c61531d3055854cadd778f81035d54251ab1be696c1a174f3e
+    .agents/skills/debugging-and-error-recovery/SKILL.md: sha256:05ecaf725f966c34d14ef0e10f386439dd56e7a9b26f061f4c61fdf8baed944e
+    .agents/skills/deprecation-and-migration/SKILL.md: sha256:133f6ff67ae4b5caddfc5480db074764283fe2e096221cf39d01670d89ae08a6
     .agents/skills/documentation-and-adrs/SKILL.md: sha256:430179e985d375087663636a9e53370a79d20580305dd0fe56f608ca7decba8a
     .agents/skills/doubt-driven-development/SKILL.md: sha256:cc4de455a1e0167c046e80072321f02d26bfb9098f007367e871e12e6d1cc2ed
     .agents/skills/doubt-driven-development/references/orchestration-patterns.md: sha256:188699892669e4ae3b31722a47a7be79eb29bf00cfb98d89c59bbd528da96f02
-    .agents/skills/frontend-ui-engineering/SKILL.md: sha256:1f0e39cd1e73972b042f3934f58dfde7deacc451374dccdbd47b3f8e365c1fb8
-    .agents/skills/frontend-ui-engineering/references/accessibility-checklist.md: sha256:66243a425fae804a002e54419897fca58ed7d87296ab596a4d129872f85a7fe3
-    .agents/skills/git-workflow-and-versioning/SKILL.md: sha256:0f94e09a1df4db8028e349f61d8f1964f3329f75a73703e664f3a06e383b3dd7
+    .agents/skills/frontend-ui-engineering/SKILL.md: sha256:33d964b93d2e2be61d947e089e018802ac1d2003207a3c6c897d874c420e6e07
+    .agents/skills/frontend-ui-engineering/references/accessibility-checklist.md: sha256:865dea441d4477ab2d88b5bbfb0d8c433e371357aacbe16abe9bddf07853cbeb
+    .agents/skills/git-workflow-and-versioning/SKILL.md: sha256:fb8dde77e55ec20acb29b9393ee95e04f088496ffe384837d520b4b6742e521a
     .agents/skills/hexagonal-vertical-slices/SKILL.md: sha256:8e4652fd95e1b277425604a842c2ea69657974daeaec4646fbae3e3c339a42f7
-    .agents/skills/idea-refine/SKILL.md: sha256:a4be97cc2713cc50fe92a55046c1f4fcbfee65c54430267d3b78aa7223b57370
+    .agents/skills/idea-refine/SKILL.md: sha256:399e6e226673e0bb95ff9059e2f1c73764a1b7d70d3760155917ea00d1d0bce1
     .agents/skills/idea-refine/references/examples.md: sha256:9211d5747b9bfb6f823e40a00ae3aabdc3fd63e537314329486db1aaee9c757c
     .agents/skills/idea-refine/references/frameworks.md: sha256:3e41c577a57c566b5ec5db87bd5df0751453566fe56196d4bd1c1f18867b3ed1
     .agents/skills/idea-refine/references/refinement-criteria.md: sha256:9ed7f1cf9e6c311cbd8dbd50940d46cc3c94ad77c2ec027dfc4208d5a9912122
-    .agents/skills/idea-refine/scripts/idea-refine.sh: sha256:39919b86e8e1fe16bc8177d155f138d6c20815695d67be8ac06aa710d65e1ba2
+    .agents/skills/idea-refine/scripts/idea-refine.sh: sha256:fea0c62e53df6a68df18af63637cafdf58e4fa4e5e62c006556d5a498f08d10d
     .agents/skills/incremental-implementation/SKILL.md: sha256:28c7b89374706994abb87fa228e2c76ee82cdb1e9fb7501b53ff92dc336b5434
-    .agents/skills/interview-me/SKILL.md: sha256:decb4c4ff864723c148c04f08367ade384bc8fbf34fa0cee94b66c2b4de8a0ee
-    .agents/skills/interview-me/references/interview-examples.md: sha256:e79bfea8d641aa1cda88f414af841c3f949857882bdee2d0f35efef1462412a9
-    .agents/skills/performance-optimization/SKILL.md: sha256:9121d0d86cb27bf9324dc2d26e399ed69e2bc915ca895cee2c624c934d88a03a
+    .agents/skills/interview-me/SKILL.md: sha256:bf22419522aa6a9b684c67b79fc375c4ee3ffd04194e23f10a9d0f3bace09e36
+    .agents/skills/interview-me/references/interview-examples.md: sha256:9fdea789ad69a4d0abb2621d151804beb69e00b4198a7af46de95c2995d45089
+    .agents/skills/performance-optimization/SKILL.md: sha256:8d215c904464fedcb68114b29da787370d3670636efa957f1bbcc4dce7e6ac59
     .agents/skills/performance-optimization/references/optimization-patterns.md: sha256:d486d860f0200d4fd836f98c639bfb4d1e4e0b356f74aabdf267817e940b5756
     .agents/skills/performance-optimization/references/performance-checklist.md: sha256:c9f05b8e527a9b36b81cc7e4d9b59ed2af7e931a8338553b32b40850bf5a9c0c
     .agents/skills/performance-optimization/references/web-performance.md: sha256:c8dea8588de02f628b59d85a630d9941ac07d70447f966017578f715b625cb4c
     .agents/skills/persistent-data-modeling/SKILL.md: sha256:ab0993e9ffbc5316585e4509aee18be4d8392cca5d56c6929567fcbeef7cf885
-    .agents/skills/planning-and-task-breakdown/SKILL.md: sha256:53d7ddde86457c02c688c41eb6cbcc0cfe72e2aa8ca5558157508b33c0d1b467
-    .agents/skills/planning-and-task-breakdown/assets/implementation-plan-template.md: sha256:f1ee8e141e2e268ff672aa6cdc72d5b637a41421d60dcca0b304471e1b5fb2f7
-    .agents/skills/production-incident-response/SKILL.md: sha256:e2c63394c5bdd27d9463fc24ad8e2e8a183e0e32da0f1b300a0f4921af1f2aa8
-    .agents/skills/review-implementation-plan/SKILL.md: sha256:40c27c17f19f48fdb62fd31ee7446d2ecafc45dc1ee13af02b49ae6cef79a0d9
+    .agents/skills/planning-and-task-breakdown/SKILL.md: sha256:2a3b965717dbc4cc82cac4cd8054c5aa94db1065da180f1e2e36c00a90b8234a
+    .agents/skills/planning-and-task-breakdown/assets/implementation-plan-template.md: sha256:da84820b47edccf7db6f5572fc4ff51fdeabe406017cc9a10520a5ae69347726
+    .agents/skills/production-incident-response/SKILL.md: sha256:bee5aa234f6854307c602d707f9878154334324b0eaf113d59664713c62b8bac
+    .agents/skills/review-implementation-plan/SKILL.md: sha256:2f5ebab502b80631398e215114ed654f9be405565f7336c9233be54ddb323206
     .agents/skills/risk-based-test-strategy/SKILL.md: sha256:f9e5cb268a9467665f38ce37bf9a6d35478412fbf2f9603cb333c63c12b64dc7
-    .agents/skills/run-local-quality-gate/SKILL.md: sha256:35ba9d0c4462815a601b0a81033477c6dbd81c8b4140af3f226045d0d414c20a
-    .agents/skills/security-and-hardening/SKILL.md: sha256:2779b6e2594c0d1c4eae21027018925dd002fe78159da27b62a1c1e513e5e1fe
-    .agents/skills/security-and-hardening/references/security-checklist.md: sha256:761050ca85e27d670f0d0f51f4d0efef3a30ad1e178b8af8ef016857f4001bbc
-    .agents/skills/shipping-and-launch/SKILL.md: sha256:f106f2d9217ae7e44d3086ac558ae36f3e7422ed9bc0ecb7b78feaf9382f9ddf
+    .agents/skills/run-local-quality-gate/SKILL.md: sha256:ef7783d3300c074656a728ed5bf1f4276d320b98dcc505281199308ecd8fc111
+    .agents/skills/security-and-hardening/SKILL.md: sha256:d571ac0ec14de59b6b6bd235f8110b20d31f4cfd5dcbe9528d9302578fd32350
+    .agents/skills/security-and-hardening/references/security-checklist.md: sha256:30f16350939c851d843316cfee3c8f5cc9c1ab0daa1f11a0adbec52aa096c818
+    .agents/skills/shipping-and-launch/SKILL.md: sha256:76284e71f2b49adaaf11d9a940739b519e2bab0400dc7e064b4d525e16fd63d2
     .agents/skills/shipping-and-launch/references/accessibility-checklist.md: sha256:b2f69eb6ba815561322e2c75a436fb171d112357eb44ca940145fb982a97e5f7
-    .agents/skills/shipping-and-launch/references/launch-planning-examples.md: sha256:0df1eb81691c1ccae1eaad5d2ca8b524287e91eb8a519d55e81f5c8990828f5f
+    .agents/skills/shipping-and-launch/references/launch-planning-examples.md: sha256:b76e29cb85b1b4336edabffc262b1d7ffdfcd3411004615a76e242d94313570f
     .agents/skills/shipping-and-launch/references/launch-readiness-checklist.md: sha256:1c5614d0ecd5dc4bda33639b6b9965d1a6223dc57dc368c2d9621646c7c34e80
     .agents/skills/shipping-and-launch/references/performance-checklist.md: sha256:913e23dcb471ff46e8ff70d2cc86f743725f3eceefa2f6aa6a0911db33c2428d
-    .agents/skills/shipping-and-launch/references/security-checklist.md: sha256:16631141771c98d3247907028fa881df6424c91657793ba0f323b786d3c9a22a
-    .agents/skills/source-driven-development/SKILL.md: sha256:027b8255155d7c3b3f101db5e6d2ea5031621dd759e89bf14948554eab319774
-    .agents/skills/spec-driven-development/SKILL.md: sha256:c6e72bba56a9218ef5efa4f34cac6835835cbd743f02027abaf0cc6123146a13
+    .agents/skills/shipping-and-launch/references/security-checklist.md: sha256:9897b7fbba77baed06530c177d53e0cf5dc32bbee9c8d229bb328b5dcab5572d
+    .agents/skills/source-driven-development/SKILL.md: sha256:aa7e3c58c46710acf38eaae1eeed0aaa478c57ca79f0f33b9a926df48798e042
+    .agents/skills/spec-driven-development/SKILL.md: sha256:28e18e86a1c243cb1a0a076ae2d689686b2462040e559330256f3ef0b80bdce4
     .agents/skills/spec-driven-development/assets/specification-template.md: sha256:9430f7e7cd830057ee8cea1e373d8fb2187e4d61a156b2203f5e877779a45215
     .agents/skills/system-design/SKILL.md: sha256:816416d3e2613418ff7d416a8eafe05b8cbc2e1d90b68213f3fa8119229824bf
-    .agents/skills/test-driven-development/SKILL.md: sha256:2aa4cfc0afef4677de53be60ed8d7126d78a976e05348ca27c902cf2a6e85dd3
+    .agents/skills/test-driven-development/SKILL.md: sha256:72a5f356c1ceb61328a6f300ac1c76c4f1ad18caa083eebc58cc7a801181b1b5
     .agents/skills/test-driven-development/references/testing-patterns.md: sha256:0dd229862afc271fef5c6c45162bef0c697ac60cb33442b400bb06eb8e552f5a
-    .agents/skills/update-project-docs/SKILL.md: sha256:3746970f388ed05dba039a0c6f1c06d56b295046943c25d57a8c92f383bb2c27
-    .agents/skills/using-agnostic-software-development-skills/SKILL.md: sha256:d9a1c28a0e1d0411448ef4a69c05463ae6de9130de38b04055ee985367337a6c
-    .agents/skills/using-agnostic-software-development-skills/references/catalog-reference.md: sha256:beeaacce5fdd4ed8236ec9a1d951cc26d8cf46e8d25ae0f1b9d233601bea269e
-    .agents/skills/write-adr/SKILL.md: sha256:493b4b6a3d64398a1fcce73216db70daddcd0812df32f9d2f7ea2d70385a521c
+    .agents/skills/update-project-docs/SKILL.md: sha256:da19b7e35291a793879fa94f2a168ded4f53cf30ec48fff695a2ce7d5733be4a
+    .agents/skills/using-agnostic-software-development-skills/SKILL.md: sha256:13e80a26e27096cdb673bd711386ac3e2ba2885c56f00fda6ed7eadf5f0e3f14
+    .agents/skills/using-agnostic-software-development-skills/references/catalog-reference.md: sha256:c6b3fa534f08cfbacc0a286fc2dd72feace340f6abde036de50ec4eb7972e40c
+    .agents/skills/write-adr/SKILL.md: sha256:b94348597995ca82b43fafa98d310b5ca5ee580a6a9b52791cfd26f78507c698
   source: local
   local_path: ./skills/agnostic-software-development
-  content_hash: sha256:592c306af32ea0765ab57ddb2984d6c97c3829916c4c90a6801c0a287e09a3b0
+  content_hash: sha256:83d0ca9a6627078a4152dfbf76d1a7fcb534414f600097d79f6c3903bf1e1a33
   skill_paths:
     add-observability: add-observability
     api-and-interface-design: api-and-interface-design
@@ -239,14 +239,14 @@ dependencies:
   - .agents/skills/ios-app-development/references/privacy-and-security.md
   - .agents/skills/ios-app-development/references/testing-and-maintenance.md
   deployed_file_hashes:
-    .agents/skills/ios-app-development/SKILL.md: sha256:3781909042be146d16d21d3669e9e3e9c80fc531dd374a7147c6223ecfa8712f
+    .agents/skills/ios-app-development/SKILL.md: sha256:89d6262402d15007ce16b7184055b2d1139a2bc33c7f7411904e269420205704
     .agents/skills/ios-app-development/references/design-and-accessibility.md: sha256:ecb95336ca019c0d91fe2b073b82e09efbdfcb5a3c13a14d8517ee7f0302ce01
-    .agents/skills/ios-app-development/references/development-and-integrations.md: sha256:e8892e63d5659fda907983110e2bc7566898b1d544c94b96fdb735f6114f2dd2
+    .agents/skills/ios-app-development/references/development-and-integrations.md: sha256:a930f75d793e9585acb56e0d29f933e99e5b9550c9376b33f33111fcca841e8c
     .agents/skills/ios-app-development/references/privacy-and-security.md: sha256:99dfbe7f9f40a14346ca7176564bd6bf6b3145d4891b5184a5956df8eb39630d
-    .agents/skills/ios-app-development/references/testing-and-maintenance.md: sha256:9b83d8e3a25a2bb1f66cbaaf7a865aec0eff17ade69df2a964fef26edb8d5e13
+    .agents/skills/ios-app-development/references/testing-and-maintenance.md: sha256:1eb9487b7eb1f2e4f4588518ddb7e413e61ac9c50f814382a02e083b0e61a8d8
   source: local
   local_path: ./skills/apple-development/ios-app-development
-  content_hash: sha256:e0b9332d905e4dcd73219ffe9d8aabd894ebba9b2b3ac12e5ef0d6718f4eeadf
+  content_hash: sha256:998a025ca12e6c51bc760aadc8c62c52f26e3a62c97e410bf5e2c4e1890c21c8
 - repo_url: _local/macos-app-development
   name: macos-app-development
   version: unknown
@@ -259,14 +259,14 @@ dependencies:
   - .agents/skills/macos-app-development/references/file-access-and-privacy.md
   - .agents/skills/macos-app-development/references/testing-and-distribution.md
   deployed_file_hashes:
-    .agents/skills/macos-app-development/SKILL.md: sha256:e26d27a50a56ba05060aac046ac6382836a3c0d66ec3acb0e0f2a9f3a8334e8f
+    .agents/skills/macos-app-development/SKILL.md: sha256:990f636ffe9487405430f231f951c7df19174c999cf3fef2022efb225ab2b6c2
     .agents/skills/macos-app-development/references/app-structure-and-lifecycle.md: sha256:ca05a3822880812b5be96def594c1319c0693643a5f21ce90235276accdca3a1
     .agents/skills/macos-app-development/references/design-and-accessibility.md: sha256:063b39d90acbc0fdef340a60e1bbe1c7eed6163cca0bd91c2a38150d7d51b156
-    .agents/skills/macos-app-development/references/file-access-and-privacy.md: sha256:c77eeaa521ed14f6414cf3a532591095de0238e3e8e34946efd23f8e63fcaa10
-    .agents/skills/macos-app-development/references/testing-and-distribution.md: sha256:b7164ee23be90e5d389607028efe773798848cb5345cf01dae4f09f62d6ef2af
+    .agents/skills/macos-app-development/references/file-access-and-privacy.md: sha256:ad84ef9bb9f02f709a19d1adacadafa9f2d41f4e8a33b4b6d6e87b3a70e8a840
+    .agents/skills/macos-app-development/references/testing-and-distribution.md: sha256:83107633e6d31aae14fd8bef7b098b5fb5245820572f66128a0b1f5f4708b873
   source: local
   local_path: ./skills/apple-development/macos-app-development
-  content_hash: sha256:96418913d15d4575763b52991986a1c8306f61080327dae687e0825e4f795e6f
+  content_hash: sha256:78991ce6afaaff3ea2fec9aee9a213818d8e837778481bd1c52fc93c6690020d
 - repo_url: _local/writing-and-editing
   name: writing-and-editing
   version: 0.0.0
@@ -286,13 +286,13 @@ dependencies:
   deployed_file_hashes:
     .agents/skills/condensed-prose-refactor/SKILL.md: sha256:e34508582d25872f1832f033866a3fd235b6c692408b3b8d9ad6a47f34fc821e
     .agents/skills/condensed-prose-refactor/references/rhetorical-techniques.md: sha256:49872c88e35f4b14204bff2b8bdd5f1caf49d02f00d8aca890255da627a6d660
-    .agents/skills/copyedit-and-proofread/SKILL.md: sha256:8fca014307ea3f7d0836eff9946f7724d8e3ae4338000eda2d44c8b932f17368
-    .agents/skills/draft-from-brief/SKILL.md: sha256:520994dcb6dfb76e73837a8cff453b55eb23cf59181ba4ae121f1e9ddd3c5765
-    .agents/skills/structural-editing/SKILL.md: sha256:f53b6e868016eb0d7d89631a8f91be516a5d4a43ac9b9fd8c066708cacf61fb8
-    .agents/skills/verify-claims-and-citations/SKILL.md: sha256:8dbc7cdc3794c17ec8cdeffef53de2e864c1111433f599318d32db9f1b18a755
+    .agents/skills/copyedit-and-proofread/SKILL.md: sha256:89505382ea5c4ccccf3569fdd4ebb39205c5512a10863850413ad4b9474a6494
+    .agents/skills/draft-from-brief/SKILL.md: sha256:070988e14934a75522129036d03f1c838ef9df27fd5bd819159b63df9792138d
+    .agents/skills/structural-editing/SKILL.md: sha256:7ecc1ce02f696ae677bd51bafb10ba22f33ecbfc7a73ab2556fba474eb286f6a
+    .agents/skills/verify-claims-and-citations/SKILL.md: sha256:fd2edcb323424611647326c25cf91b9db37fe0bb1155b90c67dc56105c803adb
   source: local
   local_path: ./skills/writing-and-editing
-  content_hash: sha256:a5ae644a224e5eb056ff7c4f67c40be5da676be6b50028d5fddfde13a28a35a1
+  content_hash: sha256:8223f09abbc9b6f199a1cee4d94c7d64fa19681717203cf17ab499039eb008a3
   skill_paths:
     condensed-prose-refactor: condensed-prose-refactor
     copyedit-and-proofread: copyedit-and-proofread
@@ -398,7 +398,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:323bb1e2fefa3685b5f5e4d56f3d3c6c05b76823791ce723389fde3a7b0b0de5
+  content_hash: sha256:2265dbfaa25b8e3d5463abae4a44778d89cac38cdb9c95d42c66444daba8cdbe
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/author-agents-config/assets/agents.md.template
@@ -461,7 +461,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:8a93d5ca6dcb26f4c221dd2b1f9e8f341ebf13d5c526f8672040debab3275f4e
+  content_hash: sha256:ada54da48f4cf297d9f86e64aec15add31ed2536a7aa4bce44fc84a57b49a9c5
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/author-agents-config/references/ownership.md
@@ -479,7 +479,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:92d3c7004d1693a9027dc47ec3ecfa0c184af0faf1cc9f6b517e4fd1b53631ce
+  content_hash: sha256:880f661e759628590deb1d798dd7e3a1aeae931de2494dfe1b8e0794d204d9ad
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/browser-runtime-verification
@@ -497,7 +497,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:9fd8de1d411bf0ade55e080c948636bc90eaf10f0e2757721c31b445af2d44be
+  content_hash: sha256:ca437eece13d0c8f958dff47741a859546f411cb4b7236c6bafbceeb7c8b8ecd
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/ci-cd-and-automation
@@ -578,7 +578,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:1b67e8f87fe153196d0681f5707f6430314be5637f44f7040165424c9bc626b5
+  content_hash: sha256:95f589f3db95d440ca70de0f58266ec1783dfd47510a4040371f150ca41c15bc
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/condensed-prose-refactor
@@ -659,7 +659,7 @@ deployments:
   owners:
   - ./skills/writing-and-editing
   active_owner: ./skills/writing-and-editing
-  content_hash: sha256:8fca014307ea3f7d0836eff9946f7724d8e3ae4338000eda2d44c8b932f17368
+  content_hash: sha256:89505382ea5c4ccccf3569fdd4ebb39205c5512a10863850413ad4b9474a6494
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/debugging-and-error-recovery
@@ -677,7 +677,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:96d9662cb53a1dbf3f03e7c4afa5f41d699125e1b866f7d5a428c3c9f36ebf8a
+  content_hash: sha256:05ecaf725f966c34d14ef0e10f386439dd56e7a9b26f061f4c61fdf8baed944e
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/deprecation-and-migration
@@ -695,7 +695,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:e572ecaba4cff3c61531d3055854cadd778f81035d54251ab1be696c1a174f3e
+  content_hash: sha256:133f6ff67ae4b5caddfc5480db074764283fe2e096221cf39d01670d89ae08a6
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/documentation-and-adrs
@@ -758,7 +758,7 @@ deployments:
   owners:
   - ./skills/writing-and-editing
   active_owner: ./skills/writing-and-editing
-  content_hash: sha256:520994dcb6dfb76e73837a8cff453b55eb23cf59181ba4ae121f1e9ddd3c5765
+  content_hash: sha256:070988e14934a75522129036d03f1c838ef9df27fd5bd819159b63df9792138d
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/frontend-ui-engineering
@@ -776,7 +776,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:1f0e39cd1e73972b042f3934f58dfde7deacc451374dccdbd47b3f8e365c1fb8
+  content_hash: sha256:33d964b93d2e2be61d947e089e018802ac1d2003207a3c6c897d874c420e6e07
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/frontend-ui-engineering/references/accessibility-checklist.md
@@ -785,7 +785,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:66243a425fae804a002e54419897fca58ed7d87296ab596a4d129872f85a7fe3
+  content_hash: sha256:865dea441d4477ab2d88b5bbfb0d8c433e371357aacbe16abe9bddf07853cbeb
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/git-workflow-and-versioning
@@ -803,7 +803,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:0f94e09a1df4db8028e349f61d8f1964f3329f75a73703e664f3a06e383b3dd7
+  content_hash: sha256:fb8dde77e55ec20acb29b9393ee95e04f088496ffe384837d520b4b6742e521a
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/hexagonal-vertical-slices
@@ -839,7 +839,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:a4be97cc2713cc50fe92a55046c1f4fcbfee65c54430267d3b78aa7223b57370
+  content_hash: sha256:399e6e226673e0bb95ff9059e2f1c73764a1b7d70d3760155917ea00d1d0bce1
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/idea-refine/references/examples.md
@@ -875,7 +875,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:39919b86e8e1fe16bc8177d155f138d6c20815695d67be8ac06aa710d65e1ba2
+  content_hash: sha256:fea0c62e53df6a68df18af63637cafdf58e4fa4e5e62c006556d5a498f08d10d
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/incremental-implementation
@@ -911,7 +911,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:decb4c4ff864723c148c04f08367ade384bc8fbf34fa0cee94b66c2b4de8a0ee
+  content_hash: sha256:bf22419522aa6a9b684c67b79fc375c4ee3ffd04194e23f10a9d0f3bace09e36
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/interview-me/references/interview-examples.md
@@ -920,7 +920,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:e79bfea8d641aa1cda88f414af841c3f949857882bdee2d0f35efef1462412a9
+  content_hash: sha256:9fdea789ad69a4d0abb2621d151804beb69e00b4198a7af46de95c2995d45089
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/ios-app-development
@@ -938,7 +938,7 @@ deployments:
   owners:
   - ./skills/apple-development/ios-app-development
   active_owner: ./skills/apple-development/ios-app-development
-  content_hash: sha256:3781909042be146d16d21d3669e9e3e9c80fc531dd374a7147c6223ecfa8712f
+  content_hash: sha256:89d6262402d15007ce16b7184055b2d1139a2bc33c7f7411904e269420205704
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/ios-app-development/references/design-and-accessibility.md
@@ -956,7 +956,7 @@ deployments:
   owners:
   - ./skills/apple-development/ios-app-development
   active_owner: ./skills/apple-development/ios-app-development
-  content_hash: sha256:e8892e63d5659fda907983110e2bc7566898b1d544c94b96fdb735f6114f2dd2
+  content_hash: sha256:a930f75d793e9585acb56e0d29f933e99e5b9550c9376b33f33111fcca841e8c
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/ios-app-development/references/privacy-and-security.md
@@ -974,7 +974,7 @@ deployments:
   owners:
   - ./skills/apple-development/ios-app-development
   active_owner: ./skills/apple-development/ios-app-development
-  content_hash: sha256:9b83d8e3a25a2bb1f66cbaaf7a865aec0eff17ade69df2a964fef26edb8d5e13
+  content_hash: sha256:1eb9487b7eb1f2e4f4588518ddb7e413e61ac9c50f814382a02e083b0e61a8d8
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/macos-app-development
@@ -992,7 +992,7 @@ deployments:
   owners:
   - ./skills/apple-development/macos-app-development
   active_owner: ./skills/apple-development/macos-app-development
-  content_hash: sha256:e26d27a50a56ba05060aac046ac6382836a3c0d66ec3acb0e0f2a9f3a8334e8f
+  content_hash: sha256:990f636ffe9487405430f231f951c7df19174c999cf3fef2022efb225ab2b6c2
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/macos-app-development/references/app-structure-and-lifecycle.md
@@ -1019,7 +1019,7 @@ deployments:
   owners:
   - ./skills/apple-development/macos-app-development
   active_owner: ./skills/apple-development/macos-app-development
-  content_hash: sha256:c77eeaa521ed14f6414cf3a532591095de0238e3e8e34946efd23f8e63fcaa10
+  content_hash: sha256:ad84ef9bb9f02f709a19d1adacadafa9f2d41f4e8a33b4b6d6e87b3a70e8a840
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/macos-app-development/references/testing-and-distribution.md
@@ -1028,7 +1028,7 @@ deployments:
   owners:
   - ./skills/apple-development/macos-app-development
   active_owner: ./skills/apple-development/macos-app-development
-  content_hash: sha256:b7164ee23be90e5d389607028efe773798848cb5345cf01dae4f09f62d6ef2af
+  content_hash: sha256:83107633e6d31aae14fd8bef7b098b5fb5245820572f66128a0b1f5f4708b873
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/performance-optimization
@@ -1046,7 +1046,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:9121d0d86cb27bf9324dc2d26e399ed69e2bc915ca895cee2c624c934d88a03a
+  content_hash: sha256:8d215c904464fedcb68114b29da787370d3670636efa957f1bbcc4dce7e6ac59
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/performance-optimization/references/optimization-patterns.md
@@ -1109,7 +1109,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:53d7ddde86457c02c688c41eb6cbcc0cfe72e2aa8ca5558157508b33c0d1b467
+  content_hash: sha256:2a3b965717dbc4cc82cac4cd8054c5aa94db1065da180f1e2e36c00a90b8234a
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/planning-and-task-breakdown/assets/implementation-plan-template.md
@@ -1118,7 +1118,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:f1ee8e141e2e268ff672aa6cdc72d5b637a41421d60dcca0b304471e1b5fb2f7
+  content_hash: sha256:da84820b47edccf7db6f5572fc4ff51fdeabe406017cc9a10520a5ae69347726
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/production-incident-response
@@ -1136,7 +1136,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:e2c63394c5bdd27d9463fc24ad8e2e8a183e0e32da0f1b300a0f4921af1f2aa8
+  content_hash: sha256:bee5aa234f6854307c602d707f9878154334324b0eaf113d59664713c62b8bac
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/review-implementation-plan
@@ -1154,7 +1154,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:40c27c17f19f48fdb62fd31ee7446d2ecafc45dc1ee13af02b49ae6cef79a0d9
+  content_hash: sha256:2f5ebab502b80631398e215114ed654f9be405565f7336c9233be54ddb323206
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/risk-based-test-strategy
@@ -1190,7 +1190,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:35ba9d0c4462815a601b0a81033477c6dbd81c8b4140af3f226045d0d414c20a
+  content_hash: sha256:ef7783d3300c074656a728ed5bf1f4276d320b98dcc505281199308ecd8fc111
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/security-and-hardening
@@ -1208,7 +1208,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:2779b6e2594c0d1c4eae21027018925dd002fe78159da27b62a1c1e513e5e1fe
+  content_hash: sha256:d571ac0ec14de59b6b6bd235f8110b20d31f4cfd5dcbe9528d9302578fd32350
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/security-and-hardening/references/security-checklist.md
@@ -1217,7 +1217,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:761050ca85e27d670f0d0f51f4d0efef3a30ad1e178b8af8ef016857f4001bbc
+  content_hash: sha256:30f16350939c851d843316cfee3c8f5cc9c1ab0daa1f11a0adbec52aa096c818
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/shipping-and-launch
@@ -1235,7 +1235,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:f106f2d9217ae7e44d3086ac558ae36f3e7422ed9bc0ecb7b78feaf9382f9ddf
+  content_hash: sha256:76284e71f2b49adaaf11d9a940739b519e2bab0400dc7e064b4d525e16fd63d2
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/shipping-and-launch/references/accessibility-checklist.md
@@ -1253,7 +1253,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:0df1eb81691c1ccae1eaad5d2ca8b524287e91eb8a519d55e81f5c8990828f5f
+  content_hash: sha256:b76e29cb85b1b4336edabffc262b1d7ffdfcd3411004615a76e242d94313570f
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/shipping-and-launch/references/launch-readiness-checklist.md
@@ -1280,7 +1280,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:16631141771c98d3247907028fa881df6424c91657793ba0f323b786d3c9a22a
+  content_hash: sha256:9897b7fbba77baed06530c177d53e0cf5dc32bbee9c8d229bb328b5dcab5572d
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/source-driven-development
@@ -1298,7 +1298,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:027b8255155d7c3b3f101db5e6d2ea5031621dd759e89bf14948554eab319774
+  content_hash: sha256:aa7e3c58c46710acf38eaae1eeed0aaa478c57ca79f0f33b9a926df48798e042
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/spec-driven-development
@@ -1316,7 +1316,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:c6e72bba56a9218ef5efa4f34cac6835835cbd743f02027abaf0cc6123146a13
+  content_hash: sha256:28e18e86a1c243cb1a0a076ae2d689686b2462040e559330256f3ef0b80bdce4
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/spec-driven-development/assets/specification-template.md
@@ -1343,7 +1343,7 @@ deployments:
   owners:
   - ./skills/writing-and-editing
   active_owner: ./skills/writing-and-editing
-  content_hash: sha256:f53b6e868016eb0d7d89631a8f91be516a5d4a43ac9b9fd8c066708cacf61fb8
+  content_hash: sha256:7ecc1ce02f696ae677bd51bafb10ba22f33ecbfc7a73ab2556fba474eb286f6a
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/system-design
@@ -1379,7 +1379,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:2aa4cfc0afef4677de53be60ed8d7126d78a976e05348ca27c902cf2a6e85dd3
+  content_hash: sha256:72a5f356c1ceb61328a6f300ac1c76c4f1ad18caa083eebc58cc7a801181b1b5
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/test-driven-development/references/testing-patterns.md
@@ -1406,7 +1406,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:3746970f388ed05dba039a0c6f1c06d56b295046943c25d57a8c92f383bb2c27
+  content_hash: sha256:da19b7e35291a793879fa94f2a168ded4f53cf30ec48fff695a2ce7d5733be4a
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/using-agnostic-software-development-skills
@@ -1424,7 +1424,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:d9a1c28a0e1d0411448ef4a69c05463ae6de9130de38b04055ee985367337a6c
+  content_hash: sha256:13e80a26e27096cdb673bd711386ac3e2ba2885c56f00fda6ed7eadf5f0e3f14
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/using-agnostic-software-development-skills/references/catalog-reference.md
@@ -1433,7 +1433,7 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:beeaacce5fdd4ed8236ec9a1d951cc26d8cf46e8d25ae0f1b9d233601bea269e
+  content_hash: sha256:c6b3fa534f08cfbacc0a286fc2dd72feace340f6abde036de50ec4eb7972e40c
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/verify-claims-and-citations
@@ -1451,7 +1451,7 @@ deployments:
   owners:
   - ./skills/writing-and-editing
   active_owner: ./skills/writing-and-editing
-  content_hash: sha256:8dbc7cdc3794c17ec8cdeffef53de2e864c1111433f599318d32db9f1b18a755
+  content_hash: sha256:fd2edcb323424611647326c25cf91b9db37fe0bb1155b90c67dc56105c803adb
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/write-adr
@@ -1469,4 +1469,4 @@ deployments:
   owners:
   - ./skills/agnostic-software-development
   active_owner: ./skills/agnostic-software-development
-  content_hash: sha256:493b4b6a3d64398a1fcce73216db70daddcd0812df32f9d2f7ea2d70385a521c
+  content_hash: sha256:b94348597995ca82b43fafa98d310b5ca5ee580a6a9b52791cfd26f78507c698
