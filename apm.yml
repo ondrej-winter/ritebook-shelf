@@ -1,0 +1,9 @@
+name: ritebook-shelf
+version: 1.0.0
+targets: [agent-skills]
+dependencies:
+  apm:
+    - path: ./skills/agnostic-software-development
+    - path: ./skills/writing-and-editing
+    - path: ./skills/apple-development/ios-app-development
+    - path: ./skills/apple-development/macos-app-development

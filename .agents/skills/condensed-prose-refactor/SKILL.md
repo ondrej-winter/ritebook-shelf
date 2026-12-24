@@ -2,8 +2,8 @@
 name: condensed-prose-refactor
 description: Refactor supplied prose for precision, compression, and force while preserving meaning, uncertainty, and voice. Use when asked to rewrite, condense, sharpen, simplify, make more intelligent, or aphorize existing text.
 metadata:
-  version: "1.4.0"
-  last-verified: "2026-12-07T20:24:54Z"
+  version: "1.5.0"
+  last-verified: "2026-12-08T19:59:22Z"
 ---
 
 # Condensed Prose Refactor
@@ -20,7 +20,9 @@ and lists. Leave effective prose alone. There is no minimum reduction.
 ## Choose the operation
 
 Infer the operation from the request. Combine operations when useful. For
-proofreading alone, fix errors and retain sound wording and structure.
+proofreading alone, use the proofreading branch in step 2. When the request
+is a consistency pass across related files, route to `copyedit-and-proofread`
+if available.
 
 | Operation | What may change |
 | --- | --- |
@@ -51,6 +53,11 @@ preserving the accuracy of what remains.
    Note the audience, intended action, protected literals, and any format or
    length constraint. Keep distinct items in their original order unless the
    user permits regrouping.
+
+   **For proofreading alone,** correct clear errors within the requested
+   scope, retaining sound wording, order, and voice. For a typo-only request,
+   change only typing slips. Go directly to step 6 and check that each change
+   is an authorized correction. A clean passage can be returned verbatim.
 3. Fix the structure before polishing sentences. Bring a buried point forward,
    clarify references when unambiguous, and expose existing logical connections.
    Do not repair an unsupported leap by inventing a premise.

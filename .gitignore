@@ -1,5 +1,7 @@
 .DS_Store
 .cline-logs/
 .ritebook/
+.apm-local/
+apm_modules/
 .tmp/cline/
 __pycache__/
